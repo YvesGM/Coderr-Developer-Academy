@@ -16,9 +16,9 @@ tests.
 - Original: https://github.com/Developer-Akademie-Backendkurs/project.Coderr
 - The frontend is not bundled or changed. Only the backend is submitted.
 
-The Django version and existing dependencies are retained from the initial
-repository. New dependency versions/ranges are listed in requirements.txt.
-Dependency resolution and runtime compatibility must be verified locally.
+The Python 3.14 Linux dependencies in requirements.txt match the versions
+verified in the developer's local environment on 2026-12-10. The conditional
+Windows tzdata dependency remains a range because Windows was not tested.
 
 ## Quick start (Linux/macOS)
 
@@ -45,6 +45,11 @@ If the old database contains data you need, copy it outside the repository
 before pulling: the previously tracked database was removed from the current
 tree. Do not delete local data without a backup. Never commit SQLite databases,
 tokens, private configuration, media files or virtual environments.
+
+The domain apps are grouped under `apps/` and reusable code under `common/`.
+The original app labels, database tables and migration files are unchanged.
+Existing installations should retain their database and verify that
+`python manage.py makemigrations --check --dry-run` detects no changes.
 
 Windows PowerShell activation: `\.venv\Scripts\Activate.ps1`. Use
 `py -3.14 -m venv .venv` if needed.
@@ -108,8 +113,11 @@ Protected requests use `Authorization: Token <token>`.
 
 There are 22 documented method/path combinations. No payment processing or
 server-side logout endpoint is specified. The Academy frontend removes its
-locally stored token on logout. Orders store purchased terms as snapshots,
-and reviews target providers rather than offers.
+locally stored token on logout. Public reads do not depend on session tokens;
+protected endpoints still require a valid token. Admin-only Django accounts
+must use /admin/ rather than the marketplace login unless assigned a profile.
+Orders store purchased terms as snapshots, and reviews target providers
+rather than offers.
 
 ## Test and review
 

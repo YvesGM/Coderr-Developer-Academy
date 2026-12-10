@@ -1,9 +1,9 @@
 """Order snapshots, creation input and strict status-only updates."""
 from rest_framework import serializers
 
-from common.api.fields import NumericPriceField, StrictFieldsMixin
 from apps.orders_app.models import Order
 from apps.orders_app.services import create_order
+from common.api.fields import NumericPriceField, StrictFieldsMixin
 
 
 class OrderSerializer(serializers.ModelSerializer):

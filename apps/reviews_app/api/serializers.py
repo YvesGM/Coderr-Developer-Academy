@@ -3,9 +3,9 @@ from django.contrib.auth import get_user_model
 from django.db import IntegrityError, transaction
 from rest_framework import serializers
 
-from common.api.fields import StrictFieldsMixin
 from apps.reviews_app.models import Review
 from apps.users_app.models import UserProfile
+from common.api.fields import StrictFieldsMixin
 
 
 class ReviewSerializer(serializers.ModelSerializer):

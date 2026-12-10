@@ -10,7 +10,8 @@ from .serializers import ReviewSerializer, ReviewUpdateSerializer
 
 
 class ReviewViewSet(
-    ListFiltersMixin, mixins.ListModelMixin, mixins.CreateModelMixin, mixins.UpdateModelMixin,
+    ListFiltersMixin, mixins.ListModelMixin, mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
     mixins.DestroyModelMixin, viewsets.GenericViewSet,
 ):
     """Expose exactly the four documented review operations."""
@@ -28,4 +29,3 @@ class ReviewViewSet(
         if self.action == "partial_update":
             return ReviewUpdateSerializer
         return self.serializer_class
-

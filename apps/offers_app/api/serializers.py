@@ -2,9 +2,9 @@
 from django.urls import reverse
 from rest_framework import serializers
 
-from common.api.fields import NumericPriceField
 from apps.offers_app.models import Offer, OfferDetail
 from apps.offers_app.services import create_offer, update_offer
+from common.api.fields import NumericPriceField
 
 
 class OfferDetailSerializer(serializers.ModelSerializer):

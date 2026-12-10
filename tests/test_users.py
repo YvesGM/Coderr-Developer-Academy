@@ -1,4 +1,5 @@
 """Authentication and profile API contracts."""
+from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 from .base import ApiCase
@@ -118,3 +119,11 @@ class UserTests(ApiCase):
             f"/api/profile/{self.customer.pk}/",
             {"file": upload}, format="multipart",
         ), 400)
+
+    def test_admin_without_marketplace_profile_cannot_login(self):
+        get_user_model().objects.create_superuser(
+            username="admin_only", password="Secure-test-246!",
+        )
+        self.expect_status(self.client.post("/api/login/", {
+            "username": "admin_only", "password": "Secure-test-246!",
+        }), 400)

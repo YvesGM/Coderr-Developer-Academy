@@ -86,3 +86,23 @@ class ReviewTests(ApiCase):
             "&ordering=rating",
         )
         self.assertEqual([item["rating"] for item in response.data], [2, 4])
+
+    def test_empty_review_filters(self):
+        self.create_review()
+        response = self.expect_status(self.client.get(
+            "/api/reviews/?business_user_id=&reviewer_id=&ordering=",
+        ), 200)
+        self.assertEqual(len(response.data), 1)
+
+    def test_invalid_review_filter(self):
+        self.authenticate(self.customer)
+        self.expect_status(
+            self.client.get("/api/reviews/?reviewer_id=invalid"), 400,
+        )
+
+    def test_public_statistics_ignore_stale_token(self):
+        self.client.credentials(HTTP_AUTHORIZATION="Token invalid")
+        response = self.expect_status(
+            self.client.get("/api/base-info/"), 200,
+        )
+        self.assertEqual(response.data["review_count"], 0)

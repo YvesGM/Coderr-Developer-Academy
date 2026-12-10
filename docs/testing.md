@@ -26,10 +26,20 @@ coverage report -m
 coverage html
 ```
 
-The tests in tests/ use DRF APITestCase and isolated database fixtures. They
-are not run against the developer's existing SQLite data. They exercise
-auth, profile permissions, offer packages, filters, order snapshots,
-status counts, review uniqueness and platform aggregates.
+The tests in tests/ use DRF APITestCase and isolated database fixtures.
+Structure tests use SimpleTestCase to check the original app labels and
+database table names. The tests exercise auth, profile permissions, offer
+packages, filters, order snapshots, status counts, review uniqueness and
+platform aggregates without modifying existing SQLite data.
+
+### Verified baseline (2026-12-10)
+
+At commit 2a3ec7b0860c7360c0f9a4f4efce56e1c27e6bf6, the developer
+reported 50/50 passing Django tests, 97% local branch-inclusive coverage,
+73 passing source-file checks, a successful pip check and no pending
+migrations. The developer also reported successful manual frontend tests.
+These are baseline results, not results for the subsequent refactoring.
+Repeat the checks above after pulling the refactor.
 
 ### Postman
 
@@ -75,8 +85,8 @@ All actual results must be recorded before submission.
 
 ## Limitations and decisions
 
-Django, DRF and the new dependencies could not be installed in the authoring
-environment. The automated test suite and Postman scripts were authored but
-not executed here. The Academy's separate PM-test coverage of at least 95%
+The developer executed the baseline tests locally. The refactored suite
+and Postman scripts must be executed locally again; no successful run of
+the new version is claimed here. The Academy's separate PM-test coverage of at least 95%
 is an acceptance criterion, not a result that can be claimed before running
 those tests.

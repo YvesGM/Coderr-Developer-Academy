@@ -6,9 +6,9 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
 
-from common.api.fields import StrictFieldsMixin
 from apps.users_app.models import UserProfile
 from apps.users_app.services import register_user, update_profile
+from common.api.fields import StrictFieldsMixin
 
 User = get_user_model()
 
@@ -61,8 +61,8 @@ class LoginSerializer(StrictFieldsMixin, serializers.Serializer):
         user = authenticate(
             request=self.context.get("request"), **attrs,
         )
-        if user is None:
-            raise serializers.ValidationError("Invalid username or password.")
+        if user is None or not UserProfile.objects.filter(user=user).exists():
+            raise serializers.ValidationError("Invalid marketplace login.")
         attrs["user"] = user
         return attrs
 

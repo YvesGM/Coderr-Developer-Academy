@@ -44,7 +44,9 @@ class OfferViewSet(ListFiltersMixin, viewsets.ModelViewSet):
 
     def get_authenticators(self):
         """Public listing does not require or validate a session token."""
-        if self.action_map.get(self.request.method.lower()) == "list":
+        method = getattr(getattr(self, "request", None), "method", "")
+        actions = getattr(self, "action_map", {})
+        if actions.get(method.lower()) == "list":
             return []
         return super().get_authenticators()
 

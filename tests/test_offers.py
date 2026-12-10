@@ -158,3 +158,15 @@ class OfferTests(ApiCase):
     def test_invalid_pagination(self):
         for query in ["page=0", "page=bad", "page_size=0"]:
             self.expect_status(self.client.get(f"/api/offers/?{query}"), 400)
+
+    def test_public_list_ignores_stale_token(self):
+        offer = self.create_offer()
+        self.client.credentials(HTTP_AUTHORIZATION="Token invalid")
+        response = self.expect_status(self.client.get("/api/offers/"), 200)
+        self.assertEqual(response.data["count"], 1)
+        self.expect_status(
+            self.client.get(f"/api/offers/{offer['id']}/"), 401,
+        )
+        self.expect_status(self.client.post(
+            "/api/offers/", self.offer_payload(), format="json",
+        ), 401)

@@ -14,12 +14,14 @@ version is 1.2.1; it is maintained separately.
 
 | Module | Responsibility |
 | --- | --- |
-| core | Settings, central routing, shared serializer fields |
-| users_app | Django user profiles, registration, login and role checks |
-| offers_app | Offers, three package tiers, filtering and nested writes |
-| orders_app | Order snapshots, status changes, counts |
-| reviews_app | Provider reviews, rating and ownership validation |
-| platform_app | Public database aggregates |
+| core/ | Settings, central routing, ASGI/WSGI |
+| apps/ | Domain app packages; original Django labels retained |
+| common/ | Shared API fields, permission policies, filters, mixins, constants |
+| apps/users_app/ | Django user profiles, registration, login and role checks |
+| apps/offers_app/ | Offers, three package tiers, filtering and nested writes |
+| apps/orders_app/ | Order snapshots, status changes, counts |
+| apps/reviews_app/ | Provider reviews, rating and ownership validation |
+| apps/platform_app/ | Public database aggregates |
 | tests | Isolated DRF API contract tests |
 
 Each domain uses an api/ package for serializers, views, URLs, and
@@ -27,6 +29,17 @@ permissions/filters when relevant. Django models define stored data and
 relationships; serializers validate and transform data; views orchestrate
 HTTP; permissions enforce roles and ownership. Services isolate transactional
 registration, nested offer writes and order creation.
+
+The common package is not a Django app. OwnerPermission implements shared
+ownership checks; ActionPermission combines domain-defined action/role rules.
+ValidatedQueryFilter handles filter parsing; each domain supplies its own
+serializer and ORM mapping. ListFiltersMixin limits filters to list actions.
+Shared package types and price precision are defined in common/constants.py.
+The domain-specific serializers, permission classes and routes remain in
+each app's api/ folder.
+
+Moving the apps changes Python import paths, not their app labels, migration
+identities or database tables. The migration files were retained byte-for-byte.
 
 ### Data model
 
@@ -50,7 +63,9 @@ TokenAuthentication is the only DRF authentication method. Protected reads
 require a valid token. Roles and object ownership are checked server-side;
 the order creator, provider and purchased price are not trusted from the
 client. Only the public base-info, registration, login and offer list are
-public as specified.
+public as specified. Public endpoints ignore an invalid or stale session
+token; this does not relax authorization on protected endpoints. A Django
+account without a marketplace profile is not eligible for marketplace login.
 
 ## Verification
 

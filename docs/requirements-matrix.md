@@ -49,28 +49,31 @@ All 22 operations are also included in the Postman collection.
 | PEP8 and documentation | Source check, explicit imports and docstrings; verify locally |
 | English README, setup and special features | README.md |
 | Backend-only GitHub repository | Main tree |
-| Complete requirements.txt | Install and pip check pending |
+| Complete requirements.txt | Verified Linux baseline; rerun pip check |
 | Database not committed | Ignored and removed from current main tree; historical commits unchanged |
 | Project named core | core/ |
-| Meaningful app suffix | *_app/ |
-| api/ packages per app | Domain structure |
+| Meaningful app suffix | apps/*_app/; original labels preserved |
+| api/ packages per app | Domain structure under apps/ |
 | Admin usable | Registered domain models; local admin check pending |
 | PascalCase classes, snake_case fields | models.py |
 | Model __str__, relations and Meta | Domain models |
 | No business logic in models | Services, serializers and views |
 | ModelSerializer and explicit field lists | Domain serializers |
 | Appropriate generic views, ViewSets and permissions | Domain API modules |
-| Per-app URLs and central routing | core/urls.py and app api/urls.py |
-| Appropriate role/object permissions | Domain API permission classes |
+| Per-app URLs and central routing | core/urls.py and apps/*_app/api/urls.py |
+| Appropriate role/object permissions | Domain policies and common/api/permissions.py |
 | Standard, third-party, local imports | Python source review |
 | Correct HTTP status codes | Django/DRF API tests and Postman |
 | User's 400-line authored-source limit | scripts/check_source.py |
 | Unchanged Academy frontend | No frontend files in backend repository |
 | Postman workflow | postman/ |
+| Stable app labels and tables | tests/test_structure.py |
 
 ## Verification
 
-Complete the tests described in testing.md. Review the actual Academy PM
+The previous commit 2a3ec7b passed 50 local tests with 97% local coverage.
+The refactored version requires a fresh local test run. Complete the tests
+in testing.md. Review the actual Academy PM
 results, and resolve failures before declaring the project complete.
 
 ## Limitations and decisions
@@ -85,3 +88,9 @@ is applied to the offer's minimum package price.
 Offer-list package URLs are relative to the API base (as in the list
 example); single-offer package URLs are absolute (as in the detail example).
 Missing profile images use null; uploaded_at is null until a file is uploaded.
+
+The customer-profile list follows the documented response example despite
+its broader prose description. Email uniqueness is not imposed because the
+contract does not require it. Django password validators remain enabled.
+Admin-only accounts are not marketplace accounts; public reads ignore
+stale session tokens, while protected requests retain token enforcement.

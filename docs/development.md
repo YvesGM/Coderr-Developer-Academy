@@ -23,8 +23,9 @@ DJANGO_CORS_ORIGINS to a comma-separated origin list if your local frontend
 uses another port. Origins do not end in a slash. Do not change the Academy
 endpoint constants or API base URL during normal local development.
 
-Django migrations are versioned source files. Create new migrations only
-when models change. Never commit the generated SQLite database, media,
+Domain apps live in apps/ and shared implementations in common/. The app
+labels are explicit and remain unchanged. Django migrations are versioned
+source files. Create new migrations only when models change. Never commit the generated SQLite database, media,
 virtual environment, private configuration or bytecode.
 
 For development, create a superuser using the management command; use admin
@@ -57,8 +58,10 @@ files should be ignored. To check the resolved dependency set:
 python -m pip freeze
 ```
 
-Do not replace version constraints blindly; first verify the resolution and
-test the resulting environment.
+The Linux dependencies are pinned to the developer's verified pip freeze
+from 2026-12-10. The conditional Windows tzdata range is not locally
+verified. Do not update dependencies blindly; first test the resulting
+environment.
 
 ## Limitations and decisions
 
