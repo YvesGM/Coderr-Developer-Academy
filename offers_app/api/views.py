@@ -26,7 +26,9 @@ class OfferViewSet(viewsets.ModelViewSet):
     serializer_class = OfferReadSerializer
     permission_classes = [OfferPermission]
     pagination_class = OfferPagination
-    filter_backends = [OfferQueryFilter, filters.SearchFilter, filters.OrderingFilter]
+    filter_backends = [
+        OfferQueryFilter, filters.SearchFilter, filters.OrderingFilter,
+    ]
     search_fields = ["title", "description"]
     ordering_fields = ["updated_at", "min_price"]
     ordering = ["-updated_at", "-pk"]

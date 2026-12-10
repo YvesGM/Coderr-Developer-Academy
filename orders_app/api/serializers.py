@@ -44,7 +44,9 @@ class OrderStatusSerializer(StrictFieldsMixin, serializers.ModelSerializer):
 
     def validate(self, attrs):
         if "status" not in attrs:
-            raise serializers.ValidationError({"status": ["This field is required."]})
+            raise serializers.ValidationError({
+                "status": ["This field is required."],
+            })
         return attrs
 
     def to_representation(self, instance):

@@ -8,7 +8,9 @@ from .models import Order
 class OrderAdmin(admin.ModelAdmin):
     list_display = ("id", "title", "customer_user", "business_user", "status")
     list_filter = ("status", "offer_type")
-    search_fields = ("title", "customer_user__username", "business_user__username")
+    search_fields = (
+        "title", "customer_user__username", "business_user__username",
+    )
     readonly_fields = (
         "customer_user", "business_user", "title", "revisions",
         "delivery_time_in_days", "price", "features", "offer_type",

@@ -7,5 +7,8 @@ from .views import OfferDetailView, OfferViewSet
 router = SimpleRouter()
 router.register("offers", OfferViewSet, basename="offer")
 urlpatterns = [
-    path("offerdetails/<int:pk>/", OfferDetailView.as_view(), name="offerdetail-detail"),
+    path(
+        "offerdetails/<int:pk>/", OfferDetailView.as_view(),
+        name="offerdetail-detail",
+    ),
 ] + router.urls

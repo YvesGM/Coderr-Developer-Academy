@@ -66,6 +66,14 @@ class PackageLinkSerializer(serializers.ModelSerializer):
         return self.context["request"].build_absolute_uri(path)
 
 
+class PackageListLinkSerializer(PackageLinkSerializer):
+    """Use the API-relative package URL documented for offer lists."""
+
+    def get_url(self, obj):
+        path = reverse("offerdetail-detail", kwargs={"pk": obj.pk})
+        return path.removeprefix("/api")
+
+
 class OfferReadSerializer(serializers.ModelSerializer):
     """Read offer metadata and database-aggregated minimums."""
 
@@ -93,6 +101,7 @@ class UserSummarySerializer(serializers.Serializer):
 class OfferListSerializer(OfferReadSerializer):
     """Include the creator information required on the offer list."""
 
+    details = PackageListLinkSerializer(many=True, read_only=True)
     user_details = UserSummarySerializer(source="user", read_only=True)
 
     class Meta(OfferReadSerializer.Meta):

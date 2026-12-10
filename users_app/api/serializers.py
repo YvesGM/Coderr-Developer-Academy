@@ -73,10 +73,12 @@ class ProfileSerializer(serializers.ModelSerializer):
     user = serializers.IntegerField(source="user_id", read_only=True)
     username = serializers.CharField(source="user.username", read_only=True)
     first_name = serializers.CharField(
-        source="user.first_name", max_length=150, allow_blank=True, required=False,
+        source="user.first_name", max_length=150,
+        allow_blank=True, required=False,
     )
     last_name = serializers.CharField(
-        source="user.last_name", max_length=150, allow_blank=True, required=False,
+        source="user.last_name", max_length=150,
+        allow_blank=True, required=False,
     )
     email = serializers.EmailField(source="user.email", required=False)
 

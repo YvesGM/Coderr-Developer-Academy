@@ -27,7 +27,9 @@ class Order(models.Model):
     delivery_time_in_days = models.PositiveIntegerField()
     price = models.DecimalField(max_digits=12, decimal_places=2)
     features = models.JSONField(default=list)
-    offer_type = models.CharField(max_length=8, choices=OfferDetail.Type.choices)
+    offer_type = models.CharField(
+        max_length=8, choices=OfferDetail.Type.choices,
+    )
     status = models.CharField(
         max_length=11, choices=Status.choices, default=Status.IN_PROGRESS,
     )

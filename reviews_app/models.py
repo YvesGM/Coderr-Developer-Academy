@@ -26,7 +26,8 @@ class Review(models.Model):
         ordering = ["-updated_at", "-pk"]
         constraints = [
             models.UniqueConstraint(
-                fields=["business_user", "reviewer"], name="unique_business_review",
+                fields=["business_user", "reviewer"],
+                name="unique_business_review",
             ),
             models.CheckConstraint(
                 condition=models.Q(rating__gte=1, rating__lte=5),

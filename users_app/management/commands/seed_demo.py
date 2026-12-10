@@ -13,20 +13,29 @@ DEMO_USERS = (
 )
 
 
+def check_demo_user(user, password, role):
+    """Refuse to replace a conflicting pre-existing account."""
+    if not user.check_password(password) or not UserProfile.objects.filter(
+        user=user, type=role,
+    ).exists():
+        raise CommandError(
+            f"Existing account {user.username} conflicts with demo setup.",
+        )
+
+
 def ensure_demo_user(username, password, role, first_name):
     """Create missing demo accounts without replacing existing account data."""
     user, created = get_user_model().objects.get_or_create(
         username=username,
-        defaults={"email": f"{username}@example.test", "first_name": first_name},
+        defaults={
+            "email": f"{username}@example.test", "first_name": first_name,
+        },
     )
     if created:
         user.set_password(password)
         user.save(update_fields=["password"])
         UserProfile.objects.create(user=user, type=role)
-    if not user.check_password(password) or not UserProfile.objects.filter(
-        user=user, type=role,
-    ).exists():
-        raise CommandError(f"Existing account {username} conflicts with demo setup.")
+    check_demo_user(user, password, role)
     return user
 
 
@@ -48,8 +57,10 @@ def ensure_sample_offer(user):
         "description": "Demo offer for connecting and developing REST APIs.",
         "details": [
             package_data("basic", "API integration", 100, 5, 1, ["One API"]),
-            package_data("standard", "REST API", 250, 10, 3, ["API and tests"]),
-            package_data("premium", "Full API", 500, 15, -1, ["API, tests and docs"]),
+            package_data("standard", "REST API", 250, 10, 3,
+                         ["API and tests"]),
+            package_data("premium", "Full API", 500, 15, -1,
+                         ["API, tests and docs"]),
         ],
     })
 
@@ -65,8 +76,12 @@ class Command(BaseCommand):
     @transaction.atomic
     def handle(self, *args, **options):
         if not settings.DEBUG:
-            raise CommandError("Demo accounts are restricted to local development.")
+            raise CommandError(
+                "Demo accounts are restricted to local development.",
+            )
         users = [ensure_demo_user(*data) for data in DEMO_USERS]
         if not options["accounts_only"]:
             ensure_sample_offer(users[1])
-        self.stdout.write(self.style.SUCCESS("Coderr demo accounts are ready."))
+        self.stdout.write(
+            self.style.SUCCESS("Coderr demo accounts are ready."),
+        )

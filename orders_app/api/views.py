@@ -10,7 +10,9 @@ from orders_app.models import Order
 from users_app.models import UserProfile
 
 from .permissions import OrderPermission
-from .serializers import OrderCreateSerializer, OrderSerializer, OrderStatusSerializer
+from .serializers import (
+    OrderCreateSerializer, OrderSerializer, OrderStatusSerializer,
+)
 
 
 class OrderViewSet(
@@ -29,7 +31,9 @@ class OrderViewSet(
         queryset = super().get_queryset()
         if self.action == "list":
             user = self.request.user
-            return queryset.filter(Q(customer_user=user) | Q(business_user=user))
+            return queryset.filter(
+                Q(customer_user=user) | Q(business_user=user),
+            )
         return queryset
 
     def get_serializer_class(self):
@@ -49,7 +53,8 @@ class OrderCountView(APIView):
 
     def get(self, request, business_user_id):
         get_object_or_404(
-            UserProfile, user_id=business_user_id, type=UserProfile.Type.BUSINESS,
+            UserProfile, user_id=business_user_id,
+            type=UserProfile.Type.BUSINESS,
         )
         count = Order.objects.filter(
             business_user_id=business_user_id, status=self.order_status,

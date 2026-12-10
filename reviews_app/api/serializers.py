@@ -12,7 +12,9 @@ class ReviewSerializer(serializers.ModelSerializer):
     """Accept a valid provider and one review per customer-provider pair."""
 
     business_user = serializers.PrimaryKeyRelatedField(
-        queryset=get_user_model().objects.filter(profile__type=UserProfile.Type.BUSINESS),
+        queryset=get_user_model().objects.filter(
+            profile__type=UserProfile.Type.BUSINESS,
+        ),
     )
     reviewer = serializers.PrimaryKeyRelatedField(read_only=True)
 
@@ -26,8 +28,12 @@ class ReviewSerializer(serializers.ModelSerializer):
 
     def validate_business_user(self, user):
         reviewer = self.context["request"].user
-        if Review.objects.filter(business_user=user, reviewer=reviewer).exists():
-            raise serializers.ValidationError("You have already reviewed this provider.")
+        if Review.objects.filter(
+            business_user=user, reviewer=reviewer,
+        ).exists():
+            raise serializers.ValidationError(
+                "You have already reviewed this provider.",
+            )
         return user
 
     def create(self, validated_data):

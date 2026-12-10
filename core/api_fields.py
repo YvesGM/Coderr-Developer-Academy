@@ -12,7 +12,8 @@ class StrictFieldsMixin:
         unknown = set(data) - allowed if hasattr(data, "keys") else set()
         if unknown:
             raise serializers.ValidationError({
-                name: ["This field is not writable."] for name in sorted(unknown)
+                name: ["This field is not writable."]
+                for name in sorted(unknown)
             })
         return super().to_internal_value(data)
 

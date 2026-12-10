@@ -50,7 +50,8 @@ class OfferDetail(models.Model):
         ordering = ["pk"]
         constraints = [
             models.UniqueConstraint(
-                fields=["offer", "offer_type"], name="unique_offer_package_type",
+                fields=["offer", "offer_type"],
+                name="unique_offer_package_type",
             ),
         ]
 
