@@ -46,10 +46,10 @@ All 22 operations are also included in the Postman collection.
 | Academy PM tests >= 95% coverage                    | External result pending                                                  |
 | Single responsibility and <= 14-line methods        | Domain split and scripts/check_source.py                                 |
 | No commented-out code or print statements           | scripts/check_source.py                                                  |
-| PEP8 and documentation                              | Source check, explicit imports and docstrings; verify locally            |
+| PEP8 and documentation                              | Source check and Ruff reported passing locally            |
 | English README, setup and special features          | README.md                                                                |
 | Backend-only GitHub repository                      | Main tree                                                                |
-| Complete requirements.txt                           | Verified Linux baseline; rerun pip check                                 |
+| Complete requirements.txt                           | Verified Linux versions; includes Ruff                                 |
 | Database not committed                              | Ignored and removed from current main tree; historical commits unchanged |
 | Project named core                                  | core/                                                                    |
 | Meaningful app suffix                               | apps/\*\_app/; original labels preserved                                 |
@@ -62,7 +62,7 @@ All 22 operations are also included in the Postman collection.
 | Appropriate generic views, ViewSets and permissions | Domain API modules                                                       |
 | Per-app URLs and central routing                    | core/urls.py and apps/\*\_app/api/urls.py                                |
 | Appropriate role/object permissions                 | Domain policies and common/api/permissions.py                            |
-| Standard, third-party, local imports                | Python source review                                                     |
+| Standard, third-party, local imports                | Ruff reported passing locally                                            |
 | Correct HTTP status codes                           | Django/DRF API tests and Postman                                         |
 | User's 400-line authored-source limit               | scripts/check_source.py                                                  |
 | Unchanged Academy frontend                          | No frontend files in backend repository                                  |
@@ -71,10 +71,11 @@ All 22 operations are also included in the Postman collection.
 
 ## Verification
 
-The previous commit 2a3ec7b passed 50 local tests with 97% local coverage.
-The refactored version requires a fresh local test run. Complete the tests
-in testing.md. Review the actual Academy PM
-results, and resolve failures before declaring the project complete.
+Commit 2a3ec7b passed 50 local tests with 97% local coverage. The refactored
+commit a711e1f passed 57 tests with 98% local coverage. The developer later
+reported a clean Ruff check. The Postman collection passed a static schema
+and variable-order check; a full HTTP runner report is not yet verified.
+Complete the checks in testing.md and review the official Academy PM result.
 
 ## Limitations and decisions
 

@@ -17,6 +17,7 @@ local development database, not production data.
 
 ```bash
 python scripts/check_source.py
+ruff check . --select E,W,F,I
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2
@@ -40,6 +41,18 @@ reported 50/50 passing Django tests, 97% local branch-inclusive coverage,
 migrations. The developer also reported successful manual frontend tests.
 These are baseline results, not results for the subsequent refactoring.
 Repeat the checks above after pulling the refactor.
+
+### Verified refactoring results (2026-12-10)
+
+At commit a711e1ff8257f8ead15afc8b712bc7be2398a8f4, the developer
+reported 57/57 passing Django tests, 98% branch-inclusive local coverage,
+81 passing source-file checks, a successful pip check, no Django system
+issues and no pending migrations. The developer subsequently reported a
+clean Ruff check and committed import-formatting changes in 2db31f5.
+The Postman collection was checked against the official v2.1 draft-04
+schema definitions, with no violations detected. Variable initialization
+order and JSON bodies after placeholder substitution were also checked.
+This static validation is not a recorded successful HTTP runner execution.
 
 ### Postman
 
@@ -85,8 +98,7 @@ All actual results must be recorded before submission.
 
 ## Limitations and decisions
 
-The developer executed the baseline tests locally. The refactored suite
-and Postman scripts must be executed locally again; no successful run of
-the new version is claimed here. The Academy's separate PM-test coverage of at least 95%
-is an acceptance criterion, not a result that can be claimed before running
-those tests.
+The developer executed the baseline and refactored Django suites locally.
+Repeat the local checks after subsequent code changes. A full Postman HTTP
+runner report and the Academy's separate PM-test result remain unverified.
+The Academy's minimum 95% PM-test coverage is independent of local coverage.
