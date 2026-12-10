@@ -1,0 +1,54 @@
+"""Offer CRUD and authenticated package retrieval."""
+from django.db.models import Min
+from rest_framework import filters, generics, viewsets
+from rest_framework.permissions import IsAuthenticated
+
+from offers_app.models import Offer, OfferDetail
+
+from .filters import OfferQueryFilter
+from .pagination import OfferPagination
+from .permissions import OfferPermission
+from .serializers import (
+    OfferDetailSerializer, OfferListSerializer, OfferReadSerializer,
+    OfferWriteSerializer,
+)
+
+
+class OfferViewSet(viewsets.ModelViewSet):
+    """Apply action-specific serializers and the documented access policy."""
+
+    queryset = Offer.objects.select_related("user").prefetch_related(
+        "details",
+    ).annotate(
+        min_price=Min("details__price"),
+        min_delivery_time=Min("details__delivery_time_in_days"),
+    )
+    serializer_class = OfferReadSerializer
+    permission_classes = [OfferPermission]
+    pagination_class = OfferPagination
+    filter_backends = [OfferQueryFilter, filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ["title", "description"]
+    ordering_fields = ["updated_at", "min_price"]
+    ordering = ["-updated_at", "-pk"]
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
+
+    def get_serializer_class(self):
+        if self.action in ("create", "partial_update"):
+            return OfferWriteSerializer
+        if self.action == "list":
+            return OfferListSerializer
+        return self.serializer_class
+
+    def filter_queryset(self, queryset):
+        """Search and filters belong to the list endpoint only."""
+        if self.action == "list":
+            return super().filter_queryset(queryset)
+        return queryset
+
+
+class OfferDetailView(generics.RetrieveAPIView):
+    """Retrieve a complete pricing package for an authenticated account."""
+
+    queryset = OfferDetail.objects.all()
+    serializer_class = OfferDetailSerializer
+    permission_classes = [IsAuthenticated]
