@@ -1,9 +1,8 @@
 """Role checks and owner-only profile writes."""
 from rest_framework.permissions import BasePermission
 
-from common.api.permissions import OwnerPermission
-
 from apps.users_app.models import UserProfile
+from common.api.permissions import OwnerPermission
 
 
 def has_role(user, role):

@@ -4,7 +4,9 @@ from django.core.validators import MinValueValidator
 from django.db import models
 
 from common.constants import (
-    PRICE_DECIMAL_PLACES, PRICE_MAX_DIGITS, PackageType,
+    PRICE_DECIMAL_PLACES,
+    PRICE_MAX_DIGITS,
+    PackageType,
 )
 
 

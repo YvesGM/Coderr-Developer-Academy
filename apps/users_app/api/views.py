@@ -9,8 +9,11 @@ from apps.users_app.services import token_response
 
 from .permissions import IsProfileOwnerOrReadOnly
 from .serializers import (
-    BusinessProfileSerializer, CustomerProfileSerializer, LoginSerializer,
-    ProfileSerializer, RegistrationSerializer,
+    BusinessProfileSerializer,
+    CustomerProfileSerializer,
+    LoginSerializer,
+    ProfileSerializer,
+    RegistrationSerializer,
 )
 
 

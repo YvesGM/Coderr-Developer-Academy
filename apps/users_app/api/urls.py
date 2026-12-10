@@ -2,8 +2,11 @@
 from django.urls import path
 
 from .views import (
-    BusinessProfilesView, CustomerProfilesView, LoginView,
-    ProfileView, RegistrationView,
+    BusinessProfilesView,
+    CustomerProfilesView,
+    LoginView,
+    ProfileView,
+    RegistrationView,
 )
 
 urlpatterns = [

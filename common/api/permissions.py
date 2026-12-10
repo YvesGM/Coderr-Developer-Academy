@@ -1,5 +1,5 @@
 """Reusable role-independent ownership and action permission rules."""
-from rest_framework.permissions import BasePermission, SAFE_METHODS
+from rest_framework.permissions import SAFE_METHODS, BasePermission
 
 
 class OwnerPermission(BasePermission):

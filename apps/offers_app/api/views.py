@@ -10,7 +10,9 @@ from .filters import OfferQueryFilter
 from .pagination import OfferPagination
 from .permissions import OfferPermission
 from .serializers import (
-    OfferDetailSerializer, OfferListSerializer, OfferReadSerializer,
+    OfferDetailSerializer,
+    OfferListSerializer,
+    OfferReadSerializer,
     OfferWriteSerializer,
 )
 
