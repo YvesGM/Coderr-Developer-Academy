@@ -34,7 +34,7 @@ class OfferWriteSerializer(serializers.ModelSerializer):
         """Require distinct types; creation must have all three."""
         kinds = [detail.get("offer_type") for detail in details]
         expected = set(OfferDetail.Type.values)
-        if None in kinds or len(kinds) != len(set(kinds)):
+        if not kinds or None in kinds or len(kinds) != len(set(kinds)):
             raise serializers.ValidationError("Package types must be unique.")
         if not self.instance and set(kinds) != expected:
             raise serializers.ValidationError(

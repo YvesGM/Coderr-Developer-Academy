@@ -1,6 +1,7 @@
 """Registration, login and profile representations."""
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.password_validation import validate_password
+from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
@@ -17,7 +18,7 @@ class RegistrationSerializer(StrictFieldsMixin, serializers.Serializer):
 
     username = serializers.CharField(
         max_length=150, validators=[
-            User._meta.get_field("username").validators[0],
+            UnicodeUsernameValidator(),
             UniqueValidator(queryset=User.objects.all()),
         ],
     )

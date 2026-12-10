@@ -94,3 +94,23 @@ class OfferTests(ApiCase):
         response = self.client.post("/api/offers/", payload, format="json")
         self.assertEqual(response.status_code, 201)
         self.assertEqual(response.data["details"][2]["revisions"], -1)
+
+    def test_frontend_empty_filter_parameters(self):
+        self.create_offer()
+        self.authenticate()
+        response = self.client.get(
+            "/api/offers/?creator_id=&search=&ordering=&page=1&max_delivery_time=",
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["count"], 1)
+
+    def test_pagination_and_ordering(self):
+        self.create_offer()
+        payload = self.offer_payload()
+        payload["title"] = "Second"
+        payload["details"][0]["price"] = 20
+        self.client.post("/api/offers/", payload, format="json")
+        response = self.client.get("/api/offers/?page_size=1&ordering=min_price")
+        self.assertEqual(response.data["count"], 2)
+        self.assertEqual(response.data["results"][0]["min_price"], 20)
+        self.assertIsNotNone(response.data["next"])
