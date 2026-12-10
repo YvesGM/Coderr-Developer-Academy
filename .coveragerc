@@ -1,0 +1,18 @@
+[run]
+branch = True
+source =
+    core
+    users_app
+    offers_app
+    orders_app
+    reviews_app
+    platform_app
+omit =
+    */migrations/*
+    */__init__.py
+    core/asgi.py
+    core/wsgi.py
+
+[report]
+show_missing = True
+skip_covered = True
