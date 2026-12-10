@@ -12,17 +12,17 @@ version is 1.2.1; it is maintained separately.
 
 ## Implementation
 
-| Module | Responsibility |
-| --- | --- |
-| core/ | Settings, central routing, ASGI/WSGI |
-| apps/ | Domain app packages; original Django labels retained |
-| common/ | Shared API fields, permission policies, filters, mixins, constants |
-| apps/users_app/ | Django user profiles, registration, login and role checks |
-| apps/offers_app/ | Offers, three package tiers, filtering and nested writes |
-| apps/orders_app/ | Order snapshots, status changes, counts |
-| apps/reviews_app/ | Provider reviews, rating and ownership validation |
-| apps/platform_app/ | Public database aggregates |
-| tests | Isolated DRF API contract tests |
+| Module             | Responsibility                                                     |
+| ------------------ | ------------------------------------------------------------------ |
+| core/              | Settings, central routing, ASGI/WSGI                               |
+| apps/              | Domain app packages; original Django labels retained               |
+| common/            | Shared API fields, permission policies, filters, mixins, constants |
+| apps/users_app/    | Django user profiles, registration, login and role checks          |
+| apps/offers_app/   | Offers, three package tiers, filtering and nested writes           |
+| apps/orders_app/   | Order snapshots, status changes, counts                            |
+| apps/reviews_app/  | Provider reviews, rating and ownership validation                  |
+| apps/platform_app/ | Public database aggregates                                         |
+| tests              | Isolated DRF API contract tests                                    |
 
 Each domain uses an api/ package for serializers, views, URLs, and
 permissions/filters when relevant. Django models define stored data and

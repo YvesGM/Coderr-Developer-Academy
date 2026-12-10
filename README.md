@@ -56,8 +56,7 @@ Windows PowerShell activation: `\.venv\Scripts\Activate.ps1`. Use
 
 ## Start the frontend
 
-Open the separate Academy frontend with VS Code Live Server (port 5500 or
-5501) or an equivalent HTTP server. For example, from its repository:
+Open the separate Academy frontend with VS Code Live Server (port 5500 or 5501) or an equivalent HTTP server. For example, from its repository:
 
 ```bash
 python -m http.server 5500 --bind 127.0.0.1
@@ -77,10 +76,10 @@ Open http://127.0.0.1:5500/index.html. Django runs separately on port 8000.
 
 The original frontend expects these public, local-only demo accounts:
 
-| Role | Username | Password |
-| --- | --- | --- |
-| Customer | andrey | asdasd |
-| Business | kevin | asdasd24 |
+| Role     | Username | Password |
+| -------- | -------- | -------- |
+| Customer | andrey   | asdasd   |
+| Business | kevin    | asdasd24 |
 
 Run `python manage.py seed_demo` after migrations. The command creates both
 accounts plus a sample offer if the demo provider has none. It does not
@@ -93,23 +92,23 @@ be deployed in a production database.
 Requests use JSON unless uploading files (multipart/form-data).
 Protected requests use `Authorization: Token <token>`.
 
-| Resource | Method(s) | Access |
-| --- | --- | --- |
-| /api/registration/ | POST | Public |
-| /api/login/ | POST | Public |
-| /api/profile/{pk}/ | GET, PATCH | Authenticated read, owner write |
-| /api/profiles/business/ | GET | Authenticated |
-| /api/profiles/customer/ | GET | Authenticated |
-| /api/offers/ | GET, POST | Public read, business create |
-| /api/offers/{id}/ | GET, PATCH, DELETE | Authenticated read, owner write/delete |
-| /api/offerdetails/{id}/ | GET | Authenticated |
-| /api/orders/ | GET, POST | Related authenticated list, customer create |
-| /api/orders/{id}/ | PATCH | Assigned business only |
-| /api/order-count/{business_user_id}/ | GET | Authenticated |
-| /api/completed-order-count/{business_user_id}/ | GET | Authenticated |
-| /api/reviews/ | GET, POST | Authenticated read, customer create |
-| /api/reviews/{id}/ | PATCH, DELETE | Review author only |
-| /api/base-info/ | GET | Public |
+| Resource                                       | Method(s)          | Access                                      |
+| ---------------------------------------------- | ------------------ | ------------------------------------------- |
+| /api/registration/                             | POST               | Public                                      |
+| /api/login/                                    | POST               | Public                                      |
+| /api/profile/{pk}/                             | GET, PATCH         | Authenticated read, owner write             |
+| /api/profiles/business/                        | GET                | Authenticated                               |
+| /api/profiles/customer/                        | GET                | Authenticated                               |
+| /api/offers/                                   | GET, POST          | Public read, business create                |
+| /api/offers/{id}/                              | GET, PATCH, DELETE | Authenticated read, owner write/delete      |
+| /api/offerdetails/{id}/                        | GET                | Authenticated                               |
+| /api/orders/                                   | GET, POST          | Related authenticated list, customer create |
+| /api/orders/{id}/                              | PATCH              | Assigned business only                      |
+| /api/order-count/{business_user_id}/           | GET                | Authenticated                               |
+| /api/completed-order-count/{business_user_id}/ | GET                | Authenticated                               |
+| /api/reviews/                                  | GET, POST          | Authenticated read, customer create         |
+| /api/reviews/{id}/                             | PATCH, DELETE      | Review author only                          |
+| /api/base-info/                                | GET                | Public                                      |
 
 There are 22 documented method/path combinations. No payment processing or
 server-side logout endpoint is specified. The Academy frontend removes its
