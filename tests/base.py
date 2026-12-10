@@ -1,0 +1,72 @@
+"""Shared isolated API test fixtures."""
+from django.contrib.auth import get_user_model
+from rest_framework.authtoken.models import Token
+from rest_framework.test import APITestCase
+
+from users_app.models import UserProfile
+
+
+class ApiCase(APITestCase):
+    """Provide independent actors and reusable documented requests."""
+
+    def setUp(self):
+        self.customer = self.actor("customer", "customer")
+        self.business = self.actor("business", "business")
+        self.other = self.actor("other", "business")
+
+    def actor(self, name, role):
+        user = get_user_model().objects.create_user(
+            username=name, email=f"{name}@example.test",
+            password="Secure-test-246!",
+        )
+        UserProfile.objects.create(user=user, type=role)
+        Token.objects.create(user=user)
+        return user
+
+    def authenticate(self, user=None):
+        self.client.credentials(**(
+            {"HTTP_AUTHORIZATION": f"Token {user.auth_token.key}"}
+            if user else {}
+        ))
+
+    def package(self, kind, price=100, days=5):
+        return {
+            "title": f"{kind} package", "revisions": 0,
+            "delivery_time_in_days": days, "price": price,
+            "features": ["Implementation"], "offer_type": kind,
+        }
+
+    def offer_payload(self):
+        return {
+            "title": "Python API", "description": "Django integration",
+            "details": [
+                self.package("basic"), self.package("standard", 200, 7),
+                self.package("premium", 300, 10),
+            ],
+        }
+
+    def create_offer(self):
+        self.authenticate(self.business)
+        response = self.client.post(
+            "/api/offers/", self.offer_payload(), format="json",
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        return response.data
+
+    def create_order(self):
+        offer = self.create_offer()
+        self.authenticate(self.customer)
+        response = self.client.post("/api/orders/", {
+            "offer_detail_id": offer["details"][0]["id"],
+        }, format="json")
+        self.assertEqual(response.status_code, 201, response.data)
+        return response.data
+
+    def create_review(self):
+        self.authenticate(self.customer)
+        response = self.client.post("/api/reviews/", {
+            "business_user": self.business.pk, "rating": 4,
+            "description": "Good work",
+        }, format="json")
+        self.assertEqual(response.status_code, 201, response.data)
+        return response.data

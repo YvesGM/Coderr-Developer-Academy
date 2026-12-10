@@ -1,0 +1,96 @@
+"""Offer API contracts including nested updates and filtering."""
+from .base import ApiCase
+
+
+class OfferTests(ApiCase):
+    """Verify public lists, authenticated details and owner-only mutations."""
+
+    def test_public_list(self):
+        offer = self.create_offer()
+        self.authenticate()
+        response = self.client.get("/api/offers/")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["count"], 1)
+        item = response.data["results"][0]
+        self.assertEqual(item["min_price"], 100)
+        self.assertEqual(item["min_delivery_time"], 5)
+        self.assertEqual(item["id"], offer["id"])
+        self.assertEqual(item["user_details"]["username"], "business")
+
+    def test_filters(self):
+        self.create_offer()
+        for query, count in [
+            ("search=django", 1), ("search=missing", 0),
+            ("min_price=101", 0), ("max_delivery_time=4", 0),
+            (f"creator_id={self.business.pk}", 1),
+            ("ordering=-min_price&page_size=1", 1),
+        ]:
+            with self.subTest(query=query):
+                result = self.client.get(f"/api/offers/?{query}")
+                self.assertEqual(result.status_code, 200)
+                self.assertEqual(result.data["count"], count)
+
+    def test_invalid_filter(self):
+        self.assertEqual(self.client.get(
+            "/api/offers/?min_price=invalid",
+        ).status_code, 400)
+
+    def test_create_permissions(self):
+        for actor, code in [(None, 401), (self.customer, 403)]:
+            self.authenticate(actor)
+            response = self.client.post(
+                "/api/offers/", self.offer_payload(), format="json",
+            )
+            self.assertEqual(response.status_code, code)
+
+    def test_three_distinct_packages_required(self):
+        self.authenticate(self.business)
+        for details in [
+            [self.package("basic")],
+            [self.package("basic")] * 3,
+        ]:
+            payload = self.offer_payload()
+            payload["details"] = details
+            response = self.client.post("/api/offers/", payload, format="json")
+            self.assertEqual(response.status_code, 400)
+
+    def test_detail_and_update(self):
+        offer = self.create_offer()
+        url = f"/api/offers/{offer['id']}/"
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("url", response.data["details"][0])
+        updated = self.client.patch(url, {
+            "details": [{"offer_type": "basic", "price": 125}],
+        }, format="json")
+        self.assertEqual(updated.status_code, 200, updated.data)
+        self.assertEqual(updated.data["details"][0]["id"], offer["details"][0]["id"])
+        self.assertEqual(updated.data["details"][0]["price"], 125)
+        self.assertEqual(len(updated.data["details"]), 3)
+
+    def test_offer_detail_access(self):
+        offer = self.create_offer()
+        url = f"/api/offerdetails/{offer['details'][0]['id']}/"
+        self.authenticate()
+        self.assertEqual(self.client.get(url).status_code, 401)
+        self.authenticate(self.customer)
+        self.assertEqual(self.client.get(url).data["offer_type"], "basic")
+        self.assertEqual(self.client.get("/api/offerdetails/999999/").status_code, 404)
+
+    def test_owner_only_and_delete(self):
+        offer = self.create_offer()
+        url = f"/api/offers/{offer['id']}/"
+        self.authenticate(self.other)
+        self.assertEqual(self.client.patch(url, {"title": "No"}).status_code, 403)
+        self.assertEqual(self.client.delete(url).status_code, 403)
+        self.authenticate(self.business)
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        self.assertEqual(self.client.get(url).status_code, 404)
+
+    def test_unlimited_revisions(self):
+        payload = self.offer_payload()
+        payload["details"][2]["revisions"] = -1
+        self.authenticate(self.business)
+        response = self.client.post("/api/offers/", payload, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data["details"][2]["revisions"], -1)
