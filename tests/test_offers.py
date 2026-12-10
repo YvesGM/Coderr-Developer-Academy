@@ -1,4 +1,11 @@
 """Offer API contracts including nested updates and filtering."""
+from io import BytesIO
+from tempfile import TemporaryDirectory
+
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import override_settings
+from PIL import Image
+
 from .base import ApiCase
 
 
@@ -16,6 +23,8 @@ class OfferTests(ApiCase):
         self.assertEqual(item["min_delivery_time"], 5)
         self.assertEqual(item["id"], offer["id"])
         self.assertEqual(item["user_details"]["username"], "business")
+        self.assertEqual(item["details"][0]["url"],
+                         f"/offerdetails/{offer['details'][0]['id']}/")
 
     def test_filters(self):
         self.create_offer()
@@ -64,7 +73,9 @@ class OfferTests(ApiCase):
             "details": [{"offer_type": "basic", "price": 125}],
         }, format="json")
         self.assertEqual(updated.status_code, 200, updated.data)
-        self.assertEqual(updated.data["details"][0]["id"], offer["details"][0]["id"])
+        self.assertEqual(
+            updated.data["details"][0]["id"], offer["details"][0]["id"],
+        )
         self.assertEqual(updated.data["details"][0]["price"], 125)
         self.assertEqual(len(updated.data["details"]), 3)
 
@@ -75,13 +86,13 @@ class OfferTests(ApiCase):
         self.assertEqual(self.client.get(url).status_code, 401)
         self.authenticate(self.customer)
         self.assertEqual(self.client.get(url).data["offer_type"], "basic")
-        self.assertEqual(self.client.get("/api/offerdetails/999999/").status_code, 404)
+        self.expect_status(self.client.get("/api/offerdetails/999999/"), 404)
 
     def test_owner_only_and_delete(self):
         offer = self.create_offer()
         url = f"/api/offers/{offer['id']}/"
         self.authenticate(self.other)
-        self.assertEqual(self.client.patch(url, {"title": "No"}).status_code, 403)
+        self.expect_status(self.client.patch(url, {"title": "No"}), 403)
         self.assertEqual(self.client.delete(url).status_code, 403)
         self.authenticate(self.business)
         self.assertEqual(self.client.delete(url).status_code, 204)
@@ -99,7 +110,8 @@ class OfferTests(ApiCase):
         self.create_offer()
         self.authenticate()
         response = self.client.get(
-            "/api/offers/?creator_id=&search=&ordering=&page=1&max_delivery_time=",
+            "/api/offers/?creator_id=&search=&ordering=&page=1"
+            "&max_delivery_time=",
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["count"], 1)
@@ -110,7 +122,50 @@ class OfferTests(ApiCase):
         payload["title"] = "Second"
         payload["details"][0]["price"] = 20
         self.client.post("/api/offers/", payload, format="json")
-        response = self.client.get("/api/offers/?page_size=1&ordering=min_price")
+        response = self.client.get(
+            "/api/offers/?page_size=1&ordering=min_price",
+        )
         self.assertEqual(response.data["count"], 2)
         self.assertEqual(response.data["results"][0]["min_price"], 20)
         self.assertIsNotNone(response.data["next"])
+
+    def test_offer_image_upload(self):
+        offer = self.create_offer()
+        stream = BytesIO()
+        Image.new("RGB", (4, 4)).save(stream, "PNG")
+        upload = SimpleUploadedFile(
+            "offer.png", stream.getvalue(), "image/png",
+        )
+        with TemporaryDirectory() as media:
+            with override_settings(MEDIA_ROOT=media):
+                response = self.client.patch(
+                    f"/api/offers/{offer['id']}/",
+                    {"image": upload}, format="multipart",
+                )
+        self.expect_status(response, 200)
+        self.assertTrue(response.data["image"].endswith(".png"))
+
+    def test_invalid_package_values(self):
+        self.authenticate(self.business)
+        for field, value in [
+            ("revisions", -2), ("delivery_time_in_days", 0),
+            ("price", -1), ("features", "not a list"),
+        ]:
+            with self.subTest(field=field):
+                payload = self.offer_payload()
+                payload["details"][0][field] = value
+                self.expect_status(self.client.post(
+                    "/api/offers/", payload, format="json",
+                ), 400)
+
+    def test_invalid_patch_package_type(self):
+        offer = self.create_offer()
+        url = f"/api/offers/{offer['id']}/"
+        for details in [[], [{"price": 5}], [{"offer_type": "unknown"}]]:
+            self.expect_status(self.client.patch(
+                url, {"details": details}, format="json",
+            ), 400)
+
+    def test_invalid_pagination(self):
+        for query in ["page=0", "page=bad", "page_size=0"]:
+            self.expect_status(self.client.get(f"/api/offers/?{query}"), 400)

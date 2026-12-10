@@ -81,3 +81,7 @@ The API returns 0 for an empty average rating. The offer list ignores
 empty filter strings emitted by the supplied frontend, while malformed
 nonempty values produce validation errors. The documented price filter
 is applied to the offer's minimum package price.
+
+Offer-list package URLs are relative to the API base (as in the list
+example); single-offer package URLs are absolute (as in the detail example).
+Missing profile images use null; uploaded_at is null until a file is uploaded.

@@ -29,6 +29,11 @@ class ApiCase(APITestCase):
             if user else {}
         ))
 
+    def expect_status(self, response, expected):
+        """Check status and preserve response details for failed assertions."""
+        self.assertEqual(response.status_code, expected, response.data)
+        return response
+
     def package(self, kind, price=100, days=5):
         return {
             "title": f"{kind} package", "revisions": 0,

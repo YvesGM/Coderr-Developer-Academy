@@ -83,17 +83,51 @@ class UserTests(ApiCase):
 
     def test_profile_missing(self):
         self.authenticate(self.customer)
-        self.assertEqual(self.client.get("/api/profile/999999/").status_code, 404)
+        self.expect_status(self.client.get("/api/profile/999999/"), 404)
 
     def test_image_upload(self):
         self.authenticate(self.customer)
         stream = BytesIO()
         Image.new("RGB", (4, 4)).save(stream, "PNG")
-        upload = SimpleUploadedFile("avatar.png", stream.getvalue(), "image/png")
-        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
-            response = self.client.patch(
-                f"/api/profile/{self.customer.pk}/",
-                {"file": upload}, format="multipart",
-            )
+        upload = SimpleUploadedFile(
+            "avatar.png", stream.getvalue(), "image/png",
+        )
+        with TemporaryDirectory() as media:
+            with override_settings(MEDIA_ROOT=media):
+                response = self.client.patch(
+                    f"/api/profile/{self.customer.pk}/",
+                    {"file": upload}, format="multipart",
+                )
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.data["file"].endswith(".png"))
+
+    def test_registration_business(self):
+        payload = self.registration()
+        payload["type"] = "business"
+        data = self.expect_status(
+            self.client.post("/api/registration/", payload), 201,
+        ).data
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {data['token']}")
+        profile = self.client.get(f"/api/profile/{data['user_id']}/")
+        self.assertEqual(profile.data["type"], "business")
+
+    def test_invalid_token(self):
+        self.client.credentials(HTTP_AUTHORIZATION="Token invalid")
+        self.expect_status(
+            self.client.get(f"/api/profile/{self.customer.pk}/"), 401,
+        )
+
+    def test_profile_role_cannot_be_changed(self):
+        self.authenticate(self.customer)
+        response = self.expect_status(self.client.patch(
+            f"/api/profile/{self.customer.pk}/", {"type": "business"},
+        ), 200)
+        self.assertEqual(response.data["type"], "customer")
+
+    def test_invalid_profile_image(self):
+        self.authenticate(self.customer)
+        upload = SimpleUploadedFile("bad.png", b"invalid", "image/png")
+        self.expect_status(self.client.patch(
+            f"/api/profile/{self.customer.pk}/",
+            {"file": upload}, format="multipart",
+        ), 400)

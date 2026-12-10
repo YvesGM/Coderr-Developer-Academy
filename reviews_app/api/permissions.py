@@ -14,5 +14,6 @@ class ReviewPermission(BasePermission):
 
     def has_object_permission(self, request, view, obj):
         return (
-            request.method in SAFE_METHODS or obj.reviewer_id == request.user.pk
+            request.method in SAFE_METHODS
+            or obj.reviewer_id == request.user.pk
         )

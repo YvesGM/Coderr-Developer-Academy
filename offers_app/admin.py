@@ -5,20 +5,22 @@ from .models import Offer, OfferDetail
 
 
 class OfferDetailInline(admin.TabularInline):
-    """Edit related package data within the offer form."""
+    """Require the three package variants within the offer form."""
 
     model = OfferDetail
     extra = 0
+    min_num = 3
+    max_num = 3
+
+    def get_formset(self, request, obj=None, **kwargs):
+        kwargs.update(validate_min=True, validate_max=True)
+        return super().get_formset(request, obj, **kwargs)
 
 
 @admin.register(Offer)
 class OfferAdmin(admin.ModelAdmin):
+    """Expose offers and the associated package formset."""
+
     list_display = ("title", "user", "created_at", "updated_at")
     search_fields = ("title", "user__username")
     inlines = [OfferDetailInline]
-
-
-@admin.register(OfferDetail)
-class OfferDetailAdmin(admin.ModelAdmin):
-    list_display = ("offer", "offer_type", "price", "delivery_time_in_days")
-    list_filter = ("offer_type",)
