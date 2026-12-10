@@ -44,9 +44,9 @@ All 22 operations are also included in the Postman collection.
 | --- | --- |
 | All endpoints follow documentation | Endpoint matrix, API tests, Postman |
 | Academy PM tests >= 95% coverage | External result pending |
-| Single responsibility and <= 14-line methods | Domain split, code review; verify locally |
-| No commented-out code or print statements | Source review |
-| PEP8 and documentation | Python source and docstrings; verify locally |
+| Single responsibility and <= 14-line methods | Domain split and scripts/check_source.py |
+| No commented-out code or print statements | scripts/check_source.py |
+| PEP8 and documentation | Source check, explicit imports and docstrings; verify locally |
 | English README, setup and special features | README.md |
 | Backend-only GitHub repository | Main tree |
 | Complete requirements.txt | Install and pip check pending |
@@ -64,7 +64,7 @@ All 22 operations are also included in the Postman collection.
 | Appropriate role/object permissions | Domain API permission classes |
 | Standard, third-party, local imports | Python source review |
 | Correct HTTP status codes | Django/DRF API tests and Postman |
-| User's 400-line authored-source limit | Source review |
+| User's 400-line authored-source limit | scripts/check_source.py |
 | Unchanged Academy frontend | No frontend files in backend repository |
 | Postman workflow | postman/ |
 

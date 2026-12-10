@@ -63,7 +63,9 @@ class OrderTests(ApiCase):
             {"status": "completed", "price": 1}, {},
         ]:
             self.assertEqual(self.client.patch(url, data).status_code, 400)
-        self.expect_status(self.client.patch(url, {"status": "cancelled"}), 200)
+        self.expect_status(
+            self.client.patch(url, {"status": "cancelled"}), 200,
+        )
 
     def test_order_snapshot_survives_offer_changes(self):
         order = self.create_order()

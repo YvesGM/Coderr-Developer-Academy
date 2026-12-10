@@ -16,6 +16,7 @@ local development database, not production data.
 ### Automated Django tests
 
 ```bash
+python scripts/check_source.py
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2

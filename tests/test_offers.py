@@ -1,11 +1,4 @@
 """Offer API contracts including nested updates and filtering."""
-from io import BytesIO
-from tempfile import TemporaryDirectory
-
-from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import override_settings
-from PIL import Image
-
 from .base import ApiCase
 
 
@@ -63,12 +56,16 @@ class OfferTests(ApiCase):
             response = self.client.post("/api/offers/", payload, format="json")
             self.assertEqual(response.status_code, 400)
 
-    def test_detail_and_update(self):
+    def test_detail_links(self):
         offer = self.create_offer()
         url = f"/api/offers/{offer['id']}/"
         response = self.client.get(url)
         self.assertEqual(response.status_code, 200)
         self.assertIn("url", response.data["details"][0])
+
+    def test_partial_package_update(self):
+        offer = self.create_offer()
+        url = f"/api/offers/{offer['id']}/"
         updated = self.client.patch(url, {
             "details": [{"offer_type": "basic", "price": 125}],
         }, format="json")
@@ -131,17 +128,9 @@ class OfferTests(ApiCase):
 
     def test_offer_image_upload(self):
         offer = self.create_offer()
-        stream = BytesIO()
-        Image.new("RGB", (4, 4)).save(stream, "PNG")
-        upload = SimpleUploadedFile(
-            "offer.png", stream.getvalue(), "image/png",
+        response = self.upload_test_image(
+            f"/api/offers/{offer['id']}/", "image",
         )
-        with TemporaryDirectory() as media:
-            with override_settings(MEDIA_ROOT=media):
-                response = self.client.patch(
-                    f"/api/offers/{offer['id']}/",
-                    {"image": upload}, format="multipart",
-                )
         self.expect_status(response, 200)
         self.assertTrue(response.data["image"].endswith(".png"))
 

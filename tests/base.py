@@ -1,5 +1,11 @@
 """Shared isolated API test fixtures."""
+from io import BytesIO
+from tempfile import TemporaryDirectory
+
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import override_settings
+from PIL import Image
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
 
@@ -33,6 +39,19 @@ class ApiCase(APITestCase):
         """Check status and preserve response details for failed assertions."""
         self.assertEqual(response.status_code, expected, response.data)
         return response
+
+    def upload_test_image(self, url, field):
+        """Upload a tiny image using temporary isolated media storage."""
+        stream = BytesIO()
+        Image.new("RGB", (4, 4)).save(stream, "PNG")
+        upload = SimpleUploadedFile(
+            f"{field}.png", stream.getvalue(), "image/png",
+        )
+        with TemporaryDirectory() as media:
+            with override_settings(MEDIA_ROOT=media):
+                return self.client.patch(
+                    url, {field: upload}, format="multipart",
+                )
 
     def package(self, kind, price=100, days=5):
         return {

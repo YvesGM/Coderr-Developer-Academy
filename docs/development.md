@@ -42,6 +42,7 @@ Generated migrations and generated JSON may need formatting exceptions.
 
 ```bash
 python -m pip check
+python scripts/check_source.py
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py migrate

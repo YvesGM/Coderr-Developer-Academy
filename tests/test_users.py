@@ -1,10 +1,5 @@
 """Authentication and profile API contracts."""
-from io import BytesIO
-from tempfile import TemporaryDirectory
-
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import override_settings
-from PIL import Image
 
 from .base import ApiCase
 
@@ -87,18 +82,10 @@ class UserTests(ApiCase):
 
     def test_image_upload(self):
         self.authenticate(self.customer)
-        stream = BytesIO()
-        Image.new("RGB", (4, 4)).save(stream, "PNG")
-        upload = SimpleUploadedFile(
-            "avatar.png", stream.getvalue(), "image/png",
+        response = self.upload_test_image(
+            f"/api/profile/{self.customer.pk}/", "file",
         )
-        with TemporaryDirectory() as media:
-            with override_settings(MEDIA_ROOT=media):
-                response = self.client.patch(
-                    f"/api/profile/{self.customer.pk}/",
-                    {"file": upload}, format="multipart",
-                )
-        self.assertEqual(response.status_code, 200)
+        self.expect_status(response, 200)
         self.assertTrue(response.data["file"].endswith(".png"))
 
     def test_registration_business(self):

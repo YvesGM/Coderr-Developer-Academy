@@ -82,6 +82,7 @@ class ReviewTests(ApiCase):
             "description": "Second",
         }), 201)
         response = self.client.get(
-            f"/api/reviews/?business_user_id={self.business.pk}&ordering=rating",
+            f"/api/reviews/?business_user_id={self.business.pk}"
+            "&ordering=rating",
         )
         self.assertEqual([item["rating"] for item in response.data], [2, 4])

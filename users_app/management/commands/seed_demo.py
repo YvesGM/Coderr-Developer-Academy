@@ -48,11 +48,9 @@ def package_data(kind, title, price, days, revisions, features):
     }
 
 
-def ensure_sample_offer(user):
-    """Populate an initial listing when the demo provider has none."""
-    if user.offers.exists():
-        return
-    create_offer(user, {
+def sample_offer_payload():
+    """Return one documented three-package demo offer."""
+    return {
         "title": "API integration and development",
         "description": "Demo offer for connecting and developing REST APIs.",
         "details": [
@@ -62,7 +60,13 @@ def ensure_sample_offer(user):
             package_data("premium", "Full API", 500, 15, -1,
                          ["API, tests and docs"]),
         ],
-    })
+    }
+
+
+def ensure_sample_offer(user):
+    """Populate an initial listing when the demo provider has none."""
+    if not user.offers.exists():
+        create_offer(user, sample_offer_payload())
 
 
 class Command(BaseCommand):
