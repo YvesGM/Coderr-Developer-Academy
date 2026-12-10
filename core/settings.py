@@ -25,11 +25,11 @@ INSTALLED_APPS = [
     "corsheaders",
     "rest_framework",
     "rest_framework.authtoken",
-    "users_app",
-    "offers_app",
-    "orders_app",
-    "reviews_app",
-    "platform_app",
+    "apps.users_app",
+    "apps.offers_app",
+    "apps.orders_app",
+    "apps.reviews_app",
+    "apps.platform_app",
 ]
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",

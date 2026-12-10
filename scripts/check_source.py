@@ -4,10 +4,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_DIRS = (
-    "core", "users_app", "offers_app", "orders_app",
-    "reviews_app", "platform_app", "tests", "scripts",
-)
+SOURCE_DIRS = ("core", "apps", "common", "tests", "scripts")
 MAX_FILE_LINES = 400
 MAX_METHOD_LINES = 14
 MAX_LINE_LENGTH = 79

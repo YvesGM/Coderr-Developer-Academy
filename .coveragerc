@@ -2,11 +2,8 @@
 branch = True
 source =
     core
-    users_app
-    offers_app
-    orders_app
-    reviews_app
-    platform_app
+    apps
+    common
 omit =
     */migrations/*
     */__init__.py

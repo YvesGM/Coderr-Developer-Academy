@@ -6,11 +6,11 @@ from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/", include("users_app.api.urls")),
-    path("api/", include("offers_app.api.urls")),
-    path("api/", include("orders_app.api.urls")),
-    path("api/", include("reviews_app.api.urls")),
-    path("api/", include("platform_app.api.urls")),
+    path("api/", include("apps.users_app.api.urls")),
+    path("api/", include("apps.offers_app.api.urls")),
+    path("api/", include("apps.orders_app.api.urls")),
+    path("api/", include("apps.reviews_app.api.urls")),
+    path("api/", include("apps.platform_app.api.urls")),
 ]
 if settings.DEBUG:
     urlpatterns += static(

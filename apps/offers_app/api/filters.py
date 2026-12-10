@@ -1,0 +1,34 @@
+"""Validate and apply the documented offer list query parameters."""
+from rest_framework import serializers
+
+from common.api.filters import ValidatedQueryFilter
+from common.constants import MIN_PRICE, PRICE_DECIMAL_PLACES, PRICE_MAX_DIGITS
+
+
+class OfferQuerySerializer(serializers.Serializer):
+    """Return 400 for malformed supported query values."""
+
+    creator_id = serializers.IntegerField(min_value=1, required=False)
+    min_price = serializers.DecimalField(
+        max_digits=PRICE_MAX_DIGITS, decimal_places=PRICE_DECIMAL_PLACES,
+        min_value=MIN_PRICE, required=False,
+    )
+    max_delivery_time = serializers.IntegerField(min_value=0, required=False)
+    ordering = serializers.ChoiceField(
+        choices=["updated_at", "-updated_at", "min_price", "-min_price"],
+        required=False,
+    )
+    search = serializers.CharField(allow_blank=True, required=False)
+    page_size = serializers.IntegerField(min_value=1, required=False)
+    page = serializers.IntegerField(min_value=1, required=False)
+
+
+class OfferQueryFilter(ValidatedQueryFilter):
+    """Apply filters to annotated offer minimums, not arbitrary packages."""
+
+    query_serializer_class = OfferQuerySerializer
+    filter_mapping = {
+        "creator_id": "user_id",
+        "min_price": "min_price__gte",
+        "max_delivery_time": "min_delivery_time__lte",
+    }

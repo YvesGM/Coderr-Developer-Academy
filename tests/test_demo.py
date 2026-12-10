@@ -7,8 +7,8 @@ from django.core.management.base import CommandError
 from django.test import TestCase, override_settings
 from rest_framework.test import APIClient
 
-from offers_app.models import Offer
-from users_app.models import UserProfile
+from apps.offers_app.models import Offer
+from apps.users_app.models import UserProfile
 
 
 @override_settings(DEBUG=True)

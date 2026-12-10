@@ -9,7 +9,7 @@ from PIL import Image
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
 
-from users_app.models import UserProfile
+from apps.users_app.models import UserProfile
 
 
 class ApiCase(APITestCase):
