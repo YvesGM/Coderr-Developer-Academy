@@ -1,30 +1,115 @@
 {
   "info": {
     "name": "Coderr API - Developer Akademie",
-    "description": "All 22 documented HTTP method/path combinations; run the Automated API contract folder against a local seeded development database. The separate manual folder covers multipart image uploads.",
+    "description": "All 22 original documented HTTP method/path combinations plus the administrative order deletion requested in the Academy review. Run the Automated API contract folder against a local seeded development database. The separate manual folders cover image uploads and administrative deletion.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" },
-    { "key": "run_id", "value": "", "type": "string" },
-    { "key": "customer_token", "value": "", "type": "string" },
-    { "key": "business_token", "value": "", "type": "string" },
-    { "key": "other_token", "value": "", "type": "string" },
-    { "key": "reviewer2_token", "value": "", "type": "string" },
-    { "key": "customer_id", "value": "", "type": "string" },
-    { "key": "business_id", "value": "", "type": "string" },
-    { "key": "other_id", "value": "", "type": "string" },
-    { "key": "reviewer2_id", "value": "", "type": "string" },
-    { "key": "offer_id", "value": "", "type": "string" },
-    { "key": "detail_id", "value": "", "type": "string" },
-    { "key": "second_offer_id", "value": "", "type": "string" },
-    { "key": "second_detail_id", "value": "", "type": "string" },
-    { "key": "order_id", "value": "", "type": "string" },
-    { "key": "review_id", "value": "", "type": "string" },
-    { "key": "review2_id", "value": "", "type": "string" },
-    { "key": "baseline_offer_count", "value": "", "type": "string" },
-    { "key": "baseline_review_count", "value": "", "type": "string" },
-    { "key": "baseline_business_profile_count", "value": "", "type": "string" }
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    },
+    {
+      "key": "run_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customer_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "business_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "other_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reviewer2_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "customer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "business_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "other_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "reviewer2_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "offer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "detail_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "second_offer_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "second_detail_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "review_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "review2_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "baseline_offer_count",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "baseline_review_count",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "baseline_business_profile_count",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string"
+    }
   ],
   "item": [
     {
@@ -94,7 +179,10 @@
               "request": {
                 "method": "GET",
                 "header": [
-                  { "key": "Authorization", "value": "Token invalid" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token invalid"
+                  }
                 ],
                 "url": "{{base_url}}/api/base-info/"
               },
@@ -115,13 +203,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"customer_{{run_id}}\",\n  \"email\": \"customer_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"customer\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -150,13 +245,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"business_{{run_id}}\",\n  \"email\": \"business_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"business\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -185,13 +287,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"other_{{run_id}}\",\n  \"email\": \"other_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"business\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -220,13 +329,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"reviewer2_{{run_id}}\",\n  \"email\": \"reviewer2_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"customer\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -255,13 +371,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"customer_{{run_id}}\",\n  \"email\": \"customer_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"customer\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -281,13 +404,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"mismatch_{{run_id}}\",\n  \"email\": \"mismatch_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Different-246!\",\n  \"type\": \"customer\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -307,13 +437,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"wrongrole_{{run_id}}\",\n  \"email\": \"wrongrole_{{run_id}}@example.test\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"admin\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -333,13 +470,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/registration/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"bademail_{{run_id}}\",\n  \"email\": \"not-an-email\",\n  \"password\": \"Coderr-test-246!\",\n  \"repeated_password\": \"Coderr-test-246!\",\n  \"type\": \"customer\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -359,13 +503,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/login/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"customer_{{run_id}}\",\n  \"password\": \"Coderr-test-246!\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -393,13 +544,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/login/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"business_{{run_id}}\",\n  \"password\": \"Coderr-test-246!\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -427,13 +585,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/login/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"customer_{{run_id}}\",\n  \"password\": \"wrong\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -453,13 +618,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/login/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"andrey\",\n  \"password\": \"asdasd\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -485,13 +657,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/login/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"username\": \"kevin\",\n  \"password\": \"asdasd24\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -541,7 +720,10 @@
               "request": {
                 "method": "GET",
                 "header": [
-                  { "key": "Authorization", "value": "Token invalid" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token invalid"
+                  }
                 ],
                 "url": "{{base_url}}/api/profile/{{customer_id}}/"
               },
@@ -630,13 +812,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/profile/{{customer_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"first_name\": \"Ada\",\n  \"last_name\": \"Lovelace\",\n  \"email\": \"ada_{{run_id}}@example.test\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -667,13 +856,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/profile/{{business_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"first_name\": \"Grace\",\n  \"last_name\": \"Hopper\",\n  \"location\": \"Berlin\",\n  \"tel\": \"012345\",\n  \"description\": \"API development\",\n  \"working_hours\": \"9-17\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -704,13 +900,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/profile/{{business_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"first_name\": \"No\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -885,7 +1088,10 @@
               "request": {
                 "method": "GET",
                 "header": [
-                  { "key": "Authorization", "value": "Token invalid" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token invalid"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/"
               },
@@ -963,13 +1169,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} API integration\",\n  \"description\": \"Unique Django REST implementation {{run_id}}\",\n  \"image\": null,\n  \"details\": [\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 0,\n      \"delivery_time_in_days\": 5,\n      \"price\": 100,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    },\n    {\n      \"title\": \"standard package\",\n      \"revisions\": 2,\n      \"delivery_time_in_days\": 7,\n      \"price\": 200,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"standard\"\n    },\n    {\n      \"title\": \"premium package\",\n      \"revisions\": -1,\n      \"delivery_time_in_days\": 10,\n      \"price\": 500,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"premium\"\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -993,13 +1206,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} API integration\",\n  \"description\": \"Unique Django REST implementation {{run_id}}\",\n  \"image\": null,\n  \"details\": [\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 0,\n      \"delivery_time_in_days\": 5,\n      \"price\": 100,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    },\n    {\n      \"title\": \"standard package\",\n      \"revisions\": 2,\n      \"delivery_time_in_days\": 7,\n      \"price\": 200,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"standard\"\n    },\n    {\n      \"title\": \"premium package\",\n      \"revisions\": -1,\n      \"delivery_time_in_days\": 10,\n      \"price\": 500,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"premium\"\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1023,13 +1243,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} API integration\",\n  \"description\": \"Unique Django REST implementation {{run_id}}\",\n  \"image\": null,\n  \"details\": [\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 0,\n      \"delivery_time_in_days\": 5,\n      \"price\": 100,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1053,13 +1280,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} API integration\",\n  \"description\": \"Unique Django REST implementation {{run_id}}\",\n  \"image\": null,\n  \"details\": [\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 0,\n      \"delivery_time_in_days\": 5,\n      \"price\": 100,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    },\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 0,\n      \"delivery_time_in_days\": 5,\n      \"price\": 100,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    },\n    {\n      \"title\": \"premium package\",\n      \"revisions\": -1,\n      \"delivery_time_in_days\": 10,\n      \"price\": 500,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"premium\"\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1083,13 +1317,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} API integration\",\n  \"description\": \"Unique Django REST implementation {{run_id}}\",\n  \"image\": null,\n  \"details\": [\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 0,\n      \"delivery_time_in_days\": 5,\n      \"price\": 100,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    },\n    {\n      \"title\": \"standard package\",\n      \"revisions\": 2,\n      \"delivery_time_in_days\": 7,\n      \"price\": 200,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"standard\"\n    },\n    {\n      \"title\": \"premium package\",\n      \"revisions\": -1,\n      \"delivery_time_in_days\": 10,\n      \"price\": 500,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"premium\"\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1123,13 +1364,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} Python service\",\n  \"description\": \"Unique Django REST implementation {{run_id}}\",\n  \"image\": null,\n  \"details\": [\n    {\n      \"title\": \"basic package\",\n      \"revisions\": 1,\n      \"delivery_time_in_days\": 2,\n      \"price\": 20,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"basic\"\n    },\n    {\n      \"title\": \"standard package\",\n      \"revisions\": 2,\n      \"delivery_time_in_days\": 4,\n      \"price\": 50,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"standard\"\n    },\n    {\n      \"title\": \"premium package\",\n      \"revisions\": -1,\n      \"delivery_time_in_days\": 6,\n      \"price\": 80,\n      \"features\": [\n        \"Implementation\",\n        \"Documentation\"\n      ],\n      \"offer_type\": \"premium\"\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1517,14 +1765,24 @@
               "request": {
                 "method": "PATCH",
                 "header": [
-                  { "key": "Authorization", "value": "Token {{other_token}}" },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{other_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/{{offer_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"Unauthorized\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1544,7 +1802,10 @@
               "request": {
                 "method": "DELETE",
                 "header": [
-                  { "key": "Authorization", "value": "Token {{other_token}}" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{other_token}}"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/{{offer_id}}/"
               },
@@ -1569,13 +1830,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/{{offer_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"title\": \"{{run_id}} Updated API\",\n  \"details\": [\n    {\n      \"offer_type\": \"basic\",\n      \"price\": 125\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1608,13 +1876,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/{{offer_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"details\": [\n    {\n      \"price\": 10\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1658,13 +1933,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"offer_detail_id\": {{detail_id}}\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1688,13 +1970,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"offer_detail_id\": {{detail_id}}\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1718,13 +2007,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/",
                 "body": {
                   "mode": "raw",
                   "raw": "{}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1748,13 +2044,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"offer_detail_id\": 999999999\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1778,13 +2081,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"offer_detail_id\": {{detail_id}}\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -1805,6 +2115,97 @@
                       "    pm.collectionVariables.set(\"order_id\", d.id);",
                       "  });",
                       "}"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Anonymous order deletion blocked",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": "{{base_url}}/api/orders/{{order_id}}/"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Customer order deletion blocked",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{customer_token}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/orders/{{order_id}}/"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Assigned provider order deletion blocked",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{business_token}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/orders/{{order_id}}/"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Unrelated provider order deletion blocked",
+              "request": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{other_token}}"
+                  }
+                ],
+                "url": "{{base_url}}/api/orders/{{order_id}}/"
+              },
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
                     ]
                   }
                 }
@@ -1875,7 +2276,10 @@
               "request": {
                 "method": "GET",
                 "header": [
-                  { "key": "Authorization", "value": "Token {{other_token}}" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{other_token}}"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/"
               },
@@ -2033,13 +2437,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/{{order_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"completed\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2059,14 +2470,24 @@
               "request": {
                 "method": "PATCH",
                 "header": [
-                  { "key": "Authorization", "value": "Token {{other_token}}" },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Authorization",
+                    "value": "Token {{other_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/{{order_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"completed\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2090,13 +2511,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/{{order_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"invalid\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2120,13 +2548,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/{{order_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"completed\",\n  \"price\": 1\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2150,13 +2585,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/999999999/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"completed\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2180,13 +2622,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/{{order_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"completed\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2277,13 +2726,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/orders/{{order_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"status\": \"cancelled\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2313,13 +2769,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/offers/{{offer_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"details\": [\n    {\n      \"offer_type\": \"basic\",\n      \"price\": 999\n    }\n  ]\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2399,13 +2862,20 @@
               "request": {
                 "method": "POST",
                 "header": [
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 4,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2429,13 +2899,20 @@
                     "key": "Authorization",
                     "value": "Token {{business_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 4,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2459,13 +2936,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{customer_id}},\n  \"rating\": 4,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2489,13 +2973,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 0,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2519,13 +3010,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 6,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2549,13 +3047,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 4,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2587,13 +3092,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 4,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2617,13 +3129,20 @@
                     "key": "Authorization",
                     "value": "Token {{reviewer2_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{business_id}},\n  \"rating\": 2,\n  \"description\": \"Professional implementation\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2765,13 +3284,20 @@
                     "key": "Authorization",
                     "value": "Token {{reviewer2_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/{{review_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"rating\": 1\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2819,13 +3345,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/{{review_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"business_user\": {{other_id}}\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2849,13 +3382,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/{{review_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"rating\": 5,\n  \"description\": \"Excellent\"\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -2886,13 +3426,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/999999999/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"rating\": 3\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -3009,13 +3556,20 @@
                     "key": "Authorization",
                     "value": "Token {{customer_token}}"
                   },
-                  { "key": "Content-Type", "value": "application/json" }
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
                 ],
                 "url": "{{base_url}}/api/reviews/{{review_id}}/",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"rating\": 5\n}",
-                  "options": { "raw": { "language": "json" } }
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
                 }
               },
               "event": [
@@ -3154,13 +3708,22 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Authorization", "value": "Token {{customer_token}}" }
+              {
+                "key": "Authorization",
+                "value": "Token {{customer_token}}"
+              }
             ],
             "url": "{{base_url}}/api/profile/{{customer_id}}/",
             "description": "Select a small PNG or JPEG file in Body > form-data before sending. Run the automated contract folder first.",
             "body": {
               "mode": "formdata",
-              "formdata": [{ "key": "file", "type": "file", "src": [] }]
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
             }
           },
           "event": [
@@ -3181,13 +3744,22 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Authorization", "value": "Token {{business_token}}" }
+              {
+                "key": "Authorization",
+                "value": "Token {{business_token}}"
+              }
             ],
             "url": "{{base_url}}/api/offers/{{second_offer_id}}/",
             "description": "Select a small PNG or JPEG file in Body > form-data before sending. Run the automated contract folder first.",
             "body": {
               "mode": "formdata",
-              "formdata": [{ "key": "image", "type": "file", "src": [] }]
+              "formdata": [
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                }
+              ]
             }
           },
           "event": [
@@ -3208,7 +3780,10 @@
           "request": {
             "method": "DELETE",
             "header": [
-              { "key": "Authorization", "value": "Token {{business_token}}" }
+              {
+                "key": "Authorization",
+                "value": "Token {{business_token}}"
+              }
             ],
             "url": "{{base_url}}/api/offers/{{second_offer_id}}/"
           },
@@ -3219,6 +3794,63 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Manual administrative deletion",
+      "description": "Run only after the automated API contract. Set a local authorized staff token; never commit or export it.",
+      "item": [
+        {
+          "name": "Delete test order as authorized staff",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{admin_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/orders/{{order_id}}/",
+            "description": "Run the automated contract folder first. Set the local admin_token collection variable to a staff token with orders_app.delete_order. This request deletes the test order identified by order_id."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));",
+                  "pm.test(\"Empty deletion response\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Deleted order not found",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token {{admin_token}}"
+              }
+            ],
+            "url": "{{base_url}}/api/orders/{{order_id}}/"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.collectionVariables.unset(\"admin_token\");"
                 ]
               }
             }

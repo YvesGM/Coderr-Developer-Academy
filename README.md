@@ -27,15 +27,8 @@ git clone https://github.com/YvesGM/Coderr-Developer-Academy.git
 cd Coderr-Developer-Academy
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m pip check
-python scripts/check_source.py
-python manage.py check
-python manage.py makemigrations --check --dry-run
 python manage.py migrate
-python manage.py seed_demo
-python manage.py createsuperuser
 python manage.py runserver 127.0.0.1:8000
 ```
 
@@ -47,9 +40,9 @@ tree. Do not delete local data without a backup. Never commit SQLite databases,
 tokens, private configuration, media files or virtual environments.
 
 The domain apps are grouped under `apps/` and reusable code under `common/`.
-The original app labels, database tables and migration files are unchanged.
-Existing installations should retain their database and verify that
-`python manage.py makemigrations --check --dry-run` detects no changes.
+Existing installations can keep their database. App labels and table names
+are unchanged. The review adds metadata-only migrations; run
+`python manage.py migrate` after pulling.
 
 Windows PowerShell activation: `\.venv\Scripts\Activate.ps1`. Use
 `py -3.14 -m venv .venv` if needed.
@@ -81,7 +74,9 @@ The original frontend expects these public, local-only demo accounts:
 | Customer | andrey   | asdasd   |
 | Business | kevin    | asdasd24 |
 
-Run `python manage.py seed_demo` after migrations. The command creates both
+Before using the guest logins, run `python manage.py seed_demo` after
+migrations (before starting the server or in a second activated terminal).
+The command creates both
 accounts plus a sample offer if the demo provider has none. It does not
 replace an existing conflicting account. Use `--accounts-only` if you do not
 want the example offer. These intentionally public demo credentials must not
@@ -110,7 +105,9 @@ Protected requests use `Authorization: Token <token>`.
 | /api/reviews/{id}/                             | PATCH, DELETE      | Review author only                          |
 | /api/base-info/                                | GET                | Public                                      |
 
-There are 22 documented method/path combinations. No payment processing or
+There are 22 original documented method/path combinations, plus the
+administrative order deletion requested in the Academy code review.
+No payment processing or
 server-side logout endpoint is specified. The Academy frontend removes its
 locally stored token on logout. Public reads do not depend on session tokens;
 protected endpoints still require a valid token. Admin-only Django accounts
@@ -118,9 +115,33 @@ must use /admin/ rather than the marketplace login unless assigned a profile.
 Orders store purchased terms as snapshots, and reviews target providers
 rather than offers.
 
+### Administrative order deletion
+
+Create an administrative account separately:
+
+```bash
+python manage.py createsuperuser
+```
+
+Sign in at http://127.0.0.1:8000/admin/. Orders may be deleted through
+Django admin by users with the applicable deletion permission.
+
+The review also requests `DELETE /api/orders/{id}/` (HTTP 204).
+This is an administrative extension, not a marketplace action. It requires a
+valid token for an active staff account with `orders_app.delete_order`;
+normal customers and providers receive HTTP 403. Create the staff token in
+Django admin under Tokens (or with
+`python manage.py drf_create_token <username>`). Admin-only accounts still
+use the Django admin login rather than the marketplace login.
+
 ## Test and review
 
 ```bash
+python -m pip check
+python scripts/check_source.py
+ruff check .
+python manage.py check
+python manage.py makemigrations --check --dry-run
 python manage.py test
 coverage erase
 coverage run manage.py test
@@ -135,6 +156,8 @@ a substitute for that result.
 With the server running, import both files in postman/ into Postman, select
 the Coderr - Local environment, and run the **Automated API contract** folder.
 The separate manual multipart folder requires choosing a PNG/JPEG file.
+The optional administrative deletion folder requires a staff token and uses
+the order created by the automated run.
 See [Testing](docs/testing.md) for precise instructions.
 
 ## Documentation

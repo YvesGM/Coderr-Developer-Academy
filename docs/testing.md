@@ -17,7 +17,7 @@ local development database, not production data.
 
 ```bash
 python scripts/check_source.py
-ruff check . --select E,W,F,I
+ruff check .
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py test --verbosity 2
@@ -52,7 +52,17 @@ clean Ruff check and committed import-formatting changes in 2db31f5.
 The Postman collection was checked against the official v2.1 draft-04
 schema definitions, with no violations detected. Variable initialization
 order and JSON bodies after placeholder substitution were also checked.
-This static validation is not a recorded successful HTTP runner execution.
+On 2026-12-10, the developer also reported a successful Postman run:
+160 passed assertions, zero failures, skips and errors.
+
+### Academy review (2026-12-14)
+
+The reviewer reported that all official PM tests passed before the review
+changes. The exact official coverage percentage was not supplied. The
+review requested administrative order deletion, standard ViewSets, model
+metadata, complete docstrings and a shorter Quickstart. The updated suite
+and collection include additional regression tests for these changes.
+Run them again; the earlier passing results do not certify the new commit.
 
 ### Postman
 
@@ -71,8 +81,14 @@ This static validation is not a recorded successful HTTP runner execution.
    Body > form-data, and send it. Do not set a multipart Content-Type
    manually; Postman supplies the correct boundary.
 8. The optional final DELETE removes the remaining test offer. Run uploads
-   before that deletion. Test users and order snapshots remain because the
-   Academy API provides no delete operation for these resources.
+   before that deletion. Test users and order snapshots remain after the
+   automated run.
+9. To test administrative order deletion, create a staff token with the
+   orders_app.delete_order permission. Set the collection's local
+   admin_token variable (without the Token prefix), then run the separate
+   Manual administrative deletion folder after the automated run. It deletes
+   only the test order identified by order_id and checks that a second
+   deletion returns 404. Never export or commit real admin tokens.
 
 The runner requires the demo accounts because two requests verify their
 login. It creates four additional unique accounts for each run, so repeat
@@ -99,6 +115,7 @@ All actual results must be recorded before submission.
 ## Limitations and decisions
 
 The developer executed the baseline and refactored Django suites locally.
-Repeat the local checks after subsequent code changes. A full Postman HTTP
-runner report and the Academy's separate PM-test result remain unverified.
-The Academy's minimum 95% PM-test coverage is independent of local coverage.
+Repeat the local checks after the code-review changes. The previous
+Postman runner and official PM tests passed; the new version is not yet
+verified at runtime. The Academy's minimum 95% PM-test coverage is
+independent of local coverage.

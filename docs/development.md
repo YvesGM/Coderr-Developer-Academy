@@ -37,13 +37,17 @@ Follow the Academy rules: explicit serializer fields, short functions,
 grouped imports, meaningful names, DRF standard behavior, documented domain
 logic and no commented-out code or print calls. Keep authored source files
 under 400 lines and aim for at most 14 physical lines per function.
-Generated migrations and generated JSON may need formatting exceptions.
+The optional source-check script also verifies docstrings on authored
+classes and functions. Ruff uses the checked-in ruff.toml configuration.
+The original generated migration classes are exempt from docstring rules;
+new migration classes are documented.
 
 ## Verification
 
 ```bash
 python -m pip check
 python scripts/check_source.py
+ruff check .
 python manage.py check
 python manage.py makemigrations --check --dry-run
 python manage.py migrate
