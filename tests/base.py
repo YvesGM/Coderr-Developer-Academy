@@ -16,11 +16,13 @@ class ApiCase(APITestCase):
     """Provide independent actors and reusable documented requests."""
 
     def setUp(self):
+        """Create independent customer and provider accounts for each test."""
         self.customer = self.actor("customer", "customer")
         self.business = self.actor("business", "business")
         self.other = self.actor("other", "business")
 
     def actor(self, name, role):
+        """Create a marketplace actor with a profile and API token."""
         user = get_user_model().objects.create_user(
             username=name, email=f"{name}@example.test",
             password="Secure-test-246!",
@@ -30,6 +32,7 @@ class ApiCase(APITestCase):
         return user
 
     def authenticate(self, user=None):
+        """Set or clear the request authentication token."""
         self.client.credentials(**(
             {"HTTP_AUTHORIZATION": f"Token {user.auth_token.key}"}
             if user else {}
@@ -54,6 +57,7 @@ class ApiCase(APITestCase):
                 )
 
     def package(self, kind, price=100, days=5):
+        """Build a valid package payload for the chosen type."""
         return {
             "title": f"{kind} package", "revisions": 0,
             "delivery_time_in_days": days, "price": price,
@@ -61,6 +65,7 @@ class ApiCase(APITestCase):
         }
 
     def offer_payload(self):
+        """Build a valid offer containing all three package types."""
         return {
             "title": "Python API", "description": "Django integration",
             "details": [
@@ -70,6 +75,7 @@ class ApiCase(APITestCase):
         }
 
     def create_offer(self):
+        """Create an offer through the API as the fixture provider."""
         self.authenticate(self.business)
         response = self.client.post(
             "/api/offers/", self.offer_payload(), format="json",
@@ -78,6 +84,7 @@ class ApiCase(APITestCase):
         return response.data
 
     def create_order(self):
+        """Purchase the fixture offer as the customer."""
         offer = self.create_offer()
         self.authenticate(self.customer)
         response = self.client.post("/api/orders/", {
@@ -87,6 +94,7 @@ class ApiCase(APITestCase):
         return response.data
 
     def create_review(self):
+        """Create a review of the fixture provider as the customer."""
         self.authenticate(self.customer)
         response = self.client.post("/api/reviews/", {
             "business_user": self.business.pk, "rating": 4,

@@ -6,6 +6,7 @@ class ReviewTests(ApiCase):
     """Validate review ownership, uniqueness, filters and statistics."""
 
     def test_review_and_filters(self):
+        """Verify review lists filter by provider and author."""
         review = self.create_review()
         self.authenticate(self.business)
         for query in [
@@ -17,6 +18,7 @@ class ReviewTests(ApiCase):
             self.assertEqual(response.data[0]["id"], review["id"])
 
     def test_duplicate_and_rating(self):
+        """Reject duplicate reviews and ratings outside the range."""
         review = self.create_review()
         payload = {
             "business_user": self.business.pk, "rating": 5,
@@ -29,6 +31,7 @@ class ReviewTests(ApiCase):
         self.expect_status(self.client.patch(url, {"rating": 5}), 200)
 
     def test_review_permissions(self):
+        """Restrict review changes and deletion to the author."""
         review = self.create_review()
         url = f"/api/reviews/{review['id']}/"
         self.authenticate(self.business)
@@ -39,6 +42,7 @@ class ReviewTests(ApiCase):
         self.assertEqual(self.client.delete(url).status_code, 204)
 
     def test_public_statistics(self):
+        """Verify public aggregates before and after creating data."""
         self.authenticate()
         empty = self.client.get("/api/base-info/")
         self.assertEqual(empty.status_code, 200)
@@ -52,10 +56,12 @@ class ReviewTests(ApiCase):
         })
 
     def test_review_requires_authentication(self):
+        """Reject anonymous review reads and writes."""
         self.assertEqual(self.client.get("/api/reviews/").status_code, 401)
         self.expect_status(self.client.post("/api/reviews/", {}), 401)
 
     def test_review_target_must_be_business(self):
+        """Reject customer accounts as review targets."""
         self.authenticate(self.customer)
         response = self.client.post("/api/reviews/", {
             "business_user": self.customer.pk, "rating": 4,
@@ -64,6 +70,7 @@ class ReviewTests(ApiCase):
         self.assertEqual(response.status_code, 400)
 
     def test_review_immutable_fields_and_missing(self):
+        """Reject provider changes and missing review identifiers."""
         review = self.create_review()
         self.expect_status(self.client.patch(
             f"/api/reviews/{review['id']}/",
@@ -74,6 +81,7 @@ class ReviewTests(ApiCase):
         )
 
     def test_review_sort_order(self):
+        """Verify rating ordering with two different reviews."""
         self.create_review()
         second = self.actor("second", "customer")
         self.authenticate(second)
@@ -88,6 +96,7 @@ class ReviewTests(ApiCase):
         self.assertEqual([item["rating"] for item in response.data], [2, 4])
 
     def test_empty_review_filters(self):
+        """Accept empty optional review filter values."""
         self.create_review()
         response = self.expect_status(self.client.get(
             "/api/reviews/?business_user_id=&reviewer_id=&ordering=",
@@ -95,14 +104,23 @@ class ReviewTests(ApiCase):
         self.assertEqual(len(response.data), 1)
 
     def test_invalid_review_filter(self):
+        """Reject malformed reviewer identifiers."""
         self.authenticate(self.customer)
         self.expect_status(
             self.client.get("/api/reviews/?reviewer_id=invalid"), 400,
         )
 
     def test_public_statistics_ignore_stale_token(self):
+        """Allow public statistics with an invalid session token."""
         self.client.credentials(HTTP_AUTHORIZATION="Token invalid")
         response = self.expect_status(
             self.client.get("/api/base-info/"), 200,
         )
         self.assertEqual(response.data["review_count"], 0)
+
+    def test_review_detail_has_no_unrequested_read_or_put(self):
+        """Keep review GET detail and PUT outside the public contract."""
+        review = self.create_review()
+        url = f"/api/reviews/{review['id']}/"
+        self.expect_status(self.client.get(url), 405)
+        self.expect_status(self.client.put(url, {}), 405)
