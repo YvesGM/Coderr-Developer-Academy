@@ -83,6 +83,7 @@ class ProfileSerializer(serializers.ModelSerializer):
     email = serializers.EmailField(source="user.email", required=False)
 
     class Meta:
+        """Declare the full profile response and read-only fields."""
         model = UserProfile
         fields = [
             "user", "username", "first_name", "last_name", "file",
@@ -100,6 +101,7 @@ class BusinessProfileSerializer(ProfileSerializer):
     """Return the documented business profile list shape."""
 
     class Meta(ProfileSerializer.Meta):
+        """Declare the business-profile list response fields."""
         fields = [
             "user", "username", "first_name", "last_name", "file",
             "location", "tel", "description", "working_hours", "type",
@@ -110,6 +112,7 @@ class CustomerProfileSerializer(ProfileSerializer):
     """Return the documented customer profile list shape."""
 
     class Meta(ProfileSerializer.Meta):
+        """Declare the customer-profile list response fields."""
         fields = [
             "user", "username", "first_name", "last_name",
             "file", "uploaded_at", "type",

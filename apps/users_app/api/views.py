@@ -24,6 +24,7 @@ class RegistrationView(APIView):
     authentication_classes = []
 
     def post(self, request):
+        """Validate registration and return the new account credentials."""
         serializer = RegistrationSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         return Response(serializer.save(), status=status.HTTP_201_CREATED)
@@ -36,6 +37,7 @@ class LoginView(APIView):
     authentication_classes = []
 
     def post(self, request):
+        """Validate credentials and return an authentication token."""
         serializer = LoginSerializer(
             data=request.data, context={"request": request},
         )
@@ -63,6 +65,7 @@ class RoleProfilesView(generics.ListAPIView):
     profile_type = None
 
     def get_queryset(self):
+        """Filter the profile list by its configured marketplace role."""
         return super().get_queryset().filter(type=self.profile_type)
 
 

@@ -75,10 +75,12 @@ class Command(BaseCommand):
     help = "Create public Academy demo accounts and one example offer."
 
     def add_arguments(self, parser):
+        """Register the option to skip creating the example offer."""
         parser.add_argument("--accounts-only", action="store_true")
 
     @transaction.atomic
     def handle(self, *args, **options):
+        """Seed demo accounts and optional data in development only."""
         if not settings.DEBUG:
             raise CommandError(
                 "Demo accounts are restricted to local development.",

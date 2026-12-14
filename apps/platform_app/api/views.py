@@ -16,6 +16,7 @@ class BaseInfoView(APIView):
     authentication_classes = []
 
     def get(self, request):
+        """Return counts and the rounded average rating for the platform."""
         stats = Review.objects.aggregate(
             review_count=Count("pk"), average_rating=Avg("rating"),
         )

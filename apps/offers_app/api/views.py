@@ -38,6 +38,7 @@ class OfferViewSet(ListFiltersMixin, viewsets.ModelViewSet):
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]
 
     def get_serializer_class(self):
+        """Select the documented list, read or write representation."""
         if self.action in ("create", "partial_update"):
             return OfferWriteSerializer
         if self.action == "list":

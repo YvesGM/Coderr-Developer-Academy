@@ -5,6 +5,7 @@ from common.api.filters import ValidatedQueryFilter
 
 
 class ReviewQuerySerializer(serializers.Serializer):
+    """Validate supported provider, reviewer and ordering parameters."""
     business_user_id = serializers.IntegerField(min_value=1, required=False)
     reviewer_id = serializers.IntegerField(min_value=1, required=False)
     ordering = serializers.ChoiceField(

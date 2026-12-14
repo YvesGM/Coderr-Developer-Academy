@@ -16,6 +16,7 @@ class IsBusinessUser(BasePermission):
     """Allow only accounts registered as business users."""
 
     def has_permission(self, request, view):
+        """Require the business profile type."""
         return has_role(request.user, UserProfile.Type.BUSINESS)
 
 
@@ -23,6 +24,7 @@ class IsCustomerUser(BasePermission):
     """Allow only accounts registered as customers."""
 
     def has_permission(self, request, view):
+        """Require the customer profile type."""
         return has_role(request.user, UserProfile.Type.CUSTOMER)
 
 

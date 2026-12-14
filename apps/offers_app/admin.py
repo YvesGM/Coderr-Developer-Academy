@@ -13,6 +13,7 @@ class OfferDetailInline(admin.TabularInline):
     max_num = 3
 
     def get_formset(self, request, obj=None, **kwargs):
+        """Enforce exactly three package forms when editing offers."""
         kwargs.update(validate_min=True, validate_max=True)
         return super().get_formset(request, obj, **kwargs)
 

@@ -9,6 +9,7 @@ class ValidatedQueryFilter(filters.BaseFilterBackend):
     filter_mapping = {}
 
     def validated_query(self, request):
+        """Validate query parameters while treating empty strings as unset."""
         query = {
             key: value for key, value in request.query_params.items()
             if value != ""
@@ -18,6 +19,7 @@ class ValidatedQueryFilter(filters.BaseFilterBackend):
         return serializer.validated_data
 
     def filter_queryset(self, request, queryset, view):
+        """Apply domain-defined ORM lookups to validated parameters."""
         data = self.validated_query(request)
         return queryset.filter(**{
             field: data[key] for key, field in self.filter_mapping.items()

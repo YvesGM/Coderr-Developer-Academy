@@ -19,6 +19,7 @@ class ReviewSerializer(serializers.ModelSerializer):
     reviewer = serializers.PrimaryKeyRelatedField(read_only=True)
 
     class Meta:
+        """Declare the full review response and read-only timestamps."""
         model = Review
         fields = [
             "id", "business_user", "reviewer", "rating", "description",
@@ -27,6 +28,7 @@ class ReviewSerializer(serializers.ModelSerializer):
         read_only_fields = ["created_at", "updated_at"]
 
     def validate_business_user(self, user):
+        """Reject a second review of the same provider by this customer."""
         reviewer = self.context["request"].user
         if Review.objects.filter(
             business_user=user, reviewer=reviewer,
@@ -53,8 +55,10 @@ class ReviewUpdateSerializer(StrictFieldsMixin, serializers.ModelSerializer):
     """Only rating and description are writable after creation."""
 
     class Meta:
+        """Limit changes to the rating and description."""
         model = Review
         fields = ["rating", "description"]
 
     def to_representation(self, instance):
+        """Return the complete review after a partial update."""
         return ReviewSerializer(instance, context=self.context).data
