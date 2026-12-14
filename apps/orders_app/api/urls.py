@@ -1,12 +1,20 @@
-"""Order collection, status and count URLs."""
+"""Order collection, status, administrative deletion and count URLs."""
 from django.urls import path
-from rest_framework.routers import SimpleRouter
 
 from .views import CompletedOrderCountView, OrderCountView, OrderViewSet
 
-router = SimpleRouter()
-router.register("orders", OrderViewSet, basename="order")
 urlpatterns = [
+    path(
+        "orders/", OrderViewSet.as_view({"get": "list", "post": "create"}),
+        name="order-list",
+    ),
+    path(
+        "orders/<int:pk>/",
+        OrderViewSet.as_view({
+            "patch": "partial_update", "delete": "destroy",
+        }),
+        name="order-detail",
+    ),
     path(
         "order-count/<int:business_user_id>/", OrderCountView.as_view(),
         name="order-count",
@@ -15,4 +23,4 @@ urlpatterns = [
         "completed-order-count/<int:business_user_id>/",
         CompletedOrderCountView.as_view(), name="completed-order-count",
     ),
-] + router.urls
+]

@@ -1,5 +1,5 @@
 """Review collection and author-only partial updates and deletion."""
-from rest_framework import filters, mixins, viewsets
+from rest_framework import filters, viewsets
 
 from apps.reviews_app.models import Review
 from common.api.mixins import ListFiltersMixin
@@ -9,11 +9,7 @@ from .permissions import ReviewPermission
 from .serializers import ReviewSerializer, ReviewUpdateSerializer
 
 
-class ReviewViewSet(
-    ListFiltersMixin, mixins.ListModelMixin, mixins.CreateModelMixin,
-    mixins.UpdateModelMixin,
-    mixins.DestroyModelMixin, viewsets.GenericViewSet,
-):
+class ReviewViewSet(ListFiltersMixin, viewsets.ModelViewSet):
     """Expose exactly the four documented review operations."""
 
     queryset = Review.objects.all()
@@ -26,6 +22,7 @@ class ReviewViewSet(
     http_method_names = ["get", "post", "patch", "delete", "head", "options"]
 
     def get_serializer_class(self):
+        """Select the serializer for the requested action."""
         if self.action == "partial_update":
             return ReviewUpdateSerializer
         return self.serializer_class

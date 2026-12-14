@@ -1,7 +1,7 @@
 """Order resources and provider-specific status counts."""
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
-from rest_framework import mixins, viewsets
+from rest_framework import viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -17,19 +17,17 @@ from .serializers import (
 )
 
 
-class OrderViewSet(
-    mixins.ListModelMixin, mixins.CreateModelMixin,
-    mixins.UpdateModelMixin, viewsets.GenericViewSet,
-):
-    """List related orders and expose only create and partial update."""
+class OrderViewSet(viewsets.ModelViewSet):
+    """Expose order operations with administrative deletion."""
 
     queryset = Order.objects.all()
     serializer_class = OrderSerializer
     permission_classes = [OrderPermission]
     pagination_class = None
-    http_method_names = ["get", "post", "patch", "head", "options"]
+    http_method_names = ["get", "post", "patch", "delete", "head", "options"]
 
     def get_queryset(self):
+        """Restrict order lists to the authenticated participant."""
         queryset = super().get_queryset()
         if self.action == "list":
             user = self.request.user
@@ -39,6 +37,7 @@ class OrderViewSet(
         return queryset
 
     def get_serializer_class(self):
+        """Select the serializer for the requested action."""
         if self.action == "create":
             return OrderCreateSerializer
         if self.action == "partial_update":
@@ -54,6 +53,7 @@ class OrderCountView(APIView):
     response_key = "order_count"
 
     def get(self, request, business_user_id):
+        """Return the configured count for a verified business user."""
         get_object_or_404(
             UserProfile, user_id=business_user_id,
             type=UserProfile.Type.BUSINESS,

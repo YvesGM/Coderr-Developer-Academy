@@ -23,6 +23,10 @@ class Review(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        """Configure the display and default ordering of reviews."""
+
+        verbose_name = "review"
+        verbose_name_plural = "reviews"
         ordering = ["-updated_at", "-pk"]
         constraints = [
             models.UniqueConstraint(
@@ -36,4 +40,5 @@ class Review(models.Model):
         ]
 
     def __str__(self):
+        """Return the readable representation used by the admin."""
         return f"{self.reviewer} → {self.business_user}: {self.rating}"

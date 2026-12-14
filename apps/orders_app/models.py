@@ -3,10 +3,10 @@ from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 
-from common.constants import (
+from apps.offers_app.models import (
     PRICE_DECIMAL_PLACES,
     PRICE_MAX_DIGITS,
-    PackageType,
+    OfferDetail,
 )
 
 
@@ -14,6 +14,8 @@ class Order(models.Model):
     """Record purchased terms independently of future offer modifications."""
 
     class Status(models.TextChoices):
+        """Define the supported order lifecycle states."""
+
         IN_PROGRESS = "in_progress", "In progress"
         COMPLETED = "completed", "Completed"
         CANCELLED = "cancelled", "Cancelled"
@@ -34,7 +36,7 @@ class Order(models.Model):
     )
     features = models.JSONField(default=list)
     offer_type = models.CharField(
-        max_length=8, choices=PackageType.choices,
+        max_length=8, choices=OfferDetail.Type.choices,
     )
     status = models.CharField(
         max_length=11, choices=Status.choices, default=Status.IN_PROGRESS,
@@ -43,7 +45,12 @@ class Order(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
+        """Configure the display and default ordering of orders."""
+
+        verbose_name = "order"
+        verbose_name_plural = "orders"
         ordering = ["-created_at", "-pk"]
 
     def __str__(self):
+        """Return the readable representation used by the admin."""
         return f"Order #{self.pk}: {self.title}"

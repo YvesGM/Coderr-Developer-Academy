@@ -6,6 +6,8 @@ from .models import Order
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
+    """Inspect orders and manage their status or administrative removal."""
+
     list_display = ("id", "title", "customer_user", "business_user", "status")
     list_filter = ("status", "offer_type")
     search_fields = (

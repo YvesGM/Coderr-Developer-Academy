@@ -2,9 +2,25 @@
 from django.urls import reverse
 from rest_framework import serializers
 
-from apps.offers_app.models import Offer, OfferDetail
+from apps.offers_app.models import (
+    MIN_PRICE,
+    PRICE_DECIMAL_PLACES,
+    PRICE_MAX_DIGITS,
+    Offer,
+    OfferDetail,
+)
 from apps.offers_app.services import create_offer, update_offer
-from common.api.fields import NumericPriceField
+
+
+class NumericPriceField(serializers.DecimalField):
+    """Serialize the offer and order price as a JSON number."""
+
+    def __init__(self, **kwargs):
+        """Use the pricing precision shared by offers and orders."""
+        super().__init__(
+            max_digits=PRICE_MAX_DIGITS, decimal_places=PRICE_DECIMAL_PLACES,
+            min_value=MIN_PRICE, coerce_to_string=False, **kwargs,
+        )
 
 
 class OfferDetailSerializer(serializers.ModelSerializer):
@@ -14,6 +30,7 @@ class OfferDetailSerializer(serializers.ModelSerializer):
     features = serializers.ListField(child=serializers.CharField())
 
     class Meta:
+        """Declare the explicit model fields for this representation."""
         model = OfferDetail
         fields = [
             "id", "title", "revisions", "delivery_time_in_days",
@@ -27,6 +44,7 @@ class OfferWriteSerializer(serializers.ModelSerializer):
     details = OfferDetailSerializer(many=True)
 
     class Meta:
+        """Declare the explicit model fields for this representation."""
         model = Offer
         fields = ["id", "title", "image", "description", "details"]
 
@@ -57,6 +75,7 @@ class PackageLinkSerializer(serializers.ModelSerializer):
     url = serializers.SerializerMethodField()
 
     class Meta:
+        """Declare the explicit model fields for this representation."""
         model = OfferDetail
         fields = ["id", "url"]
 
@@ -65,6 +84,7 @@ class PackageLinkSerializer(serializers.ModelSerializer):
         return reverse("offerdetail-detail", kwargs={"pk": obj.pk})
 
     def get_url(self, obj):
+        """Build the package URL in the required response format."""
         return self.context["request"].build_absolute_uri(
             self.package_path(obj),
         )
@@ -74,6 +94,7 @@ class PackageListLinkSerializer(PackageLinkSerializer):
     """Use the API-relative package URL documented for offer lists."""
 
     def get_url(self, obj):
+        """Build the package URL in the required response format."""
         return self.package_path(obj).removeprefix("/api")
 
 
@@ -86,6 +107,7 @@ class OfferReadSerializer(serializers.ModelSerializer):
     min_delivery_time = serializers.IntegerField(read_only=True)
 
     class Meta:
+        """Declare the explicit model fields for this representation."""
         model = Offer
         fields = [
             "id", "user", "title", "image", "description", "created_at",
@@ -108,4 +130,5 @@ class OfferListSerializer(OfferReadSerializer):
     user_details = UserSummarySerializer(source="user", read_only=True)
 
     class Meta(OfferReadSerializer.Meta):
+        """Declare the explicit model fields for this representation."""
         fields = OfferReadSerializer.Meta.fields + ["user_details"]

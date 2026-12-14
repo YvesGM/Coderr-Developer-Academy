@@ -1,8 +1,12 @@
 """Validate and apply the documented offer list query parameters."""
 from rest_framework import serializers
 
+from apps.offers_app.models import (
+    MIN_PRICE,
+    PRICE_DECIMAL_PLACES,
+    PRICE_MAX_DIGITS,
+)
 from common.api.filters import ValidatedQueryFilter
-from common.constants import MIN_PRICE, PRICE_DECIMAL_PLACES, PRICE_MAX_DIGITS
 
 
 class OfferQuerySerializer(serializers.Serializer):

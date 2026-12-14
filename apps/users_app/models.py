@@ -7,6 +7,8 @@ class UserProfile(models.Model):
     """Store marketplace-specific data separately from Django's user."""
 
     class Type(models.TextChoices):
+        """Define the two supported marketplace roles."""
+
         CUSTOMER = "customer", "Customer"
         BUSINESS = "business", "Business"
 
@@ -24,6 +26,10 @@ class UserProfile(models.Model):
     uploaded_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
+        """Configure the display and default ordering of user profiles."""
+
+        verbose_name = "user profile"
+        verbose_name_plural = "user profiles"
         ordering = ["user_id"]
 
     def __str__(self):
