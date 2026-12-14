@@ -1,0 +1,11 @@
+# Consistent lint configuration for the Academy backend.
+line-length = 79
+target-version = "py314"
+
+[lint]
+select = ["E", "W", "F", "I", "D100", "D101", "D102", "D103", "D104",
+          "D105", "D106", "D107"]
+
+[lint.per-file-ignores]
+# Do not rewrite the original generated migration classes for documentation.
+"**/migrations/0001_initial.py" = ["D101"]

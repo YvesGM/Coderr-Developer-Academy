@@ -1,4 +1,4 @@
-"""Check syntax, source size, method length and basic PEP8 line lengths."""
+"""Check syntax, documentation, source size and basic PEP8 line lengths."""
 import ast
 import sys
 from pathlib import Path
@@ -38,6 +38,19 @@ def check_lines(path, lines):
             yield f"{path}:{number}: line exceeds {MAX_LINE_LENGTH} characters"
 
 
+def check_docstrings(path, tree):
+    """Require docstrings on modules and authored classes and functions."""
+    if not ast.get_docstring(tree):
+        yield f"{path}: missing module docstring"
+    if path.name == "0001_initial.py":
+        return
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.ClassDef, ast.FunctionDef,
+                             ast.AsyncFunctionDef)):
+            if not ast.get_docstring(node):
+                yield f"{path}:{node.lineno}: {node.name} lacks a docstring"
+
+
 def check_file(path):
     """Parse each file and report syntax and source-limit violations."""
     relative = path.relative_to(ROOT)
@@ -49,6 +62,7 @@ def check_file(path):
         yield f"{relative}:{exc.lineno}: {exc.msg}"
         return
     yield from check_functions(relative, tree)
+    yield from check_docstrings(relative, tree)
 
 
 def main():
